@@ -9,6 +9,15 @@
     "sourceUrl": "https://acikkuran.com/fatiha-suresi/5-ayet-meali"
   },
   {
+    "surahId": 1,
+    "surahName": "Fatiha",
+    "verseNumber": 6,
+    "arabic": "اِهْدِنَا الصِّرَاطَ الْمُسْتَق۪يمَۙ",
+    "translation": "Bize doğru yolu göster;",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/fatiha-suresi/6-ayet-meali"
+  },
+  {
     "surahId": 2,
     "surahName": "Bakara",
     "verseNumber": 152,
@@ -16,6 +25,24 @@
     "translation": "Öyleyse Beni zikredin ki Ben de sizi zikredeyim. Bana şükredin, sakın nankörlük etmeyin.",
     "translator": "Erhan Aktaş",
     "sourceUrl": "https://acikkuran.com/bakara-suresi/152-ayet-meali"
+  },
+  {
+    "surahId": 2,
+    "surahName": "Bakara",
+    "verseNumber": 153,
+    "arabic": "يَٓا اَيُّهَا الَّذ۪ينَ اٰمَنُوا اسْتَع۪ينُوا بِالصَّبْرِ وَالصَّلٰوةِۜ اِنَّ اللّٰهَ مَعَ الصَّابِر۪ينَ",
+    "translation": "Ey Îmân Edenler! Sabır ve salâtla yardım dileyin. Kuşkusuz, Allah, sabredenlerle beraberdir.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/bakara-suresi/153-ayet-meali"
+  },
+  {
+    "surahId": 2,
+    "surahName": "Bakara",
+    "verseNumber": 163,
+    "arabic": "وَاِلٰهُكُمْ اِلٰهٌ وَاحِدٌۚ  لَٓا اِلٰهَ اِلَّا هُوَ الرَّحْمٰنُ الرَّح۪يمُ۟",
+    "translation": "Sizin İlâhınız bir tek İlâh'tır. Ondan başka İlâh yoktur. O, Rahmeti Bol ve Kesintisiz Olan'dır.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/bakara-suresi/163-ayet-meali"
   },
   {
     "surahId": 2,
@@ -38,6 +65,24 @@
   {
     "surahId": 2,
     "surahName": "Bakara",
+    "verseNumber": 263,
+    "arabic": "قَوْلٌ مَعْرُوفٌ وَمَغْفِرَةٌ خَيْرٌ مِنْ صَدَقَةٍ يَتْبَعُهَٓا اَذًىۜ وَاللّٰهُ غَنِيٌّ حَل۪يمٌ",
+    "translation": "Ma'rûf bir söz ve bağışlayıcı olmak, ardından başa kakılarak eziyete dönüşen bir sadakadan daha hayırlıdır. Allah, Hiçbir Şeye Muhtaç Olmayan'dır, Çok Şefkatli'dir.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/bakara-suresi/263-ayet-meali"
+  },
+  {
+    "surahId": 2,
+    "surahName": "Bakara",
+    "verseNumber": 285,
+    "arabic": "اٰمَنَ الرَّسُولُ بِمَٓا اُنْزِلَ اِلَيْهِ مِنْ رَبِّه۪ وَالْمُؤْمِنُونَۜ كُلٌّ اٰمَنَ بِاللّٰهِ وَمَلٰٓئِكَتِه۪ وَكُتُبِه۪ وَرُسُلِه۪ۜ لَا نُفَرِّقُ بَيْنَ اَحَدٍ مِنْ رُسُلِه۪۠ وَقَالُوا سَمِعْنَا وَاَطَعْنَا غُفْرَانَكَ رَبَّنَا وَاِلَيْكَ الْمَص۪يرُ",
+    "translation": "Resûl, Rabb'inden kendisine indirilene îmân etti, Mü'minler de. Hepsi; Allah'a, meleklerine, kitâplarına ve resûllerine îmân ettiler: \"Biz, Onun resûllerinden hiçbirini diğerinden ayırt etmeyiz. İşittik ve itaat ettik. Rabb'imiz! Bizi bağışla, dönüşümüz ancak Sana'dır.\" dediler.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/bakara-suresi/285-ayet-meali"
+  },
+  {
+    "surahId": 2,
+    "surahName": "Bakara",
     "verseNumber": 286,
     "arabic": "لَا يُكَلِّفُ اللّٰهُ نَفْساً اِلَّا وُسْعَهَاۜ لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْۜ رَبَّنَا لَا تُؤَاخِذْنَٓا اِنْ نَس۪ينَٓا اَوْ اَخْطَأْنَاۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَٓا اِصْراً كَمَا حَمَلْتَهُ عَلَى الَّذ۪ينَ مِنْ قَبْلِنَاۚ رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِه۪ۚ وَاعْفُ عَنَّا۠ وَاغْفِرْ لَنَا۠ وَارْحَمْنَا۠ اَنْتَ مَوْلٰينَا فَانْصُرْنَا عَلَى الْقَوْمِ الْكَافِر۪ينَ",
     "translation": "Allah, hiç kimseyi gücünün yeteceğinden fazlasıyla yükümlü tutmaz. Herkesin kazandığı lehine veya aleyhinedir. \"Rabb'imiz! Unutur veya yanlış yaparsak, bizi sorumlu tutma. Rabb'imiz! Bize daha öncekilere yüklediğin gibi zor şeyler yükleme. Rabb'imiz! Bize gücümüzün üzerinde bir sorumluluk yükleme. Bizi affet, bizi bağışla, bize merhamet et. Sen, Mevlâmız'sın. Kâfirlere karşı bize yardım et.",
@@ -52,6 +97,42 @@
     "translation": "Onlar derler ki: \"Rabb'imiz! Bizi doğru yola ilettikten sonra kalplerimizi saptırma. Bize katından rahmet bağışla. Çünkü bağışlayıcı olan yalnız Sensin.\"",
     "translator": "Erhan Aktaş",
     "sourceUrl": "https://acikkuran.com/ali-imran-suresi/8-ayet-meali"
+  },
+  {
+    "surahId": 3,
+    "surahName": "Âl-i İmran",
+    "verseNumber": 26,
+    "arabic": "قُلِ اللّٰهُمَّ مَالِكَ الْمُلْكِ تُؤْتِي الْمُلْكَ مَنْ تَشَٓاءُ وَتَنْزِعُ الْمُلْكَ مِمَّنْ تَشَٓاءُۘ وَتُعِزُّ مَنْ تَشَٓاءُ وَتُذِلُّ مَنْ تَشَٓاءُۜ بِيَدِكَ الْخَيْرُۜ اِنَّكَ عَلٰى كُلِّ شَيْءٍ قَد۪يرٌ",
+    "translation": "De ki: \"Ey mülkün sahibi Allah'ım! Sen mülkü hak edene verirsin, mülkü hak edenden çekip alırsın. Hak edeni aziz, hak edeni zelil edersin. Hayır, Sen'in elindedir. Kuşkusuz Sen Her Şeye Güç Yetiren'sin.\"",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/ali-imran-suresi/26-ayet-meali"
+  },
+  {
+    "surahId": 3,
+    "surahName": "Âl-i İmran",
+    "verseNumber": 31,
+    "arabic": "قُلْ اِنْ كُنْتُمْ تُحِبُّونَ اللّٰهَ فَاتَّبِعُون۪ي يُحْبِبْكُمُ اللّٰهُ وَيَغْفِرْ لَكُمْ ذُنُوبَكُمْۜ  وَاللّٰهُ غَفُورٌ رَح۪يمٌ",
+    "translation": "De ki: \"Eğer Allah'ı seviyorsanız, bana uyun ki Allah da sizi sevsin ve suçlarınızı bağışlasın.\" Allah, Çok Bağışlayıcı'dır, Rahmeti Kesintisiz'dir.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/ali-imran-suresi/31-ayet-meali"
+  },
+  {
+    "surahId": 3,
+    "surahName": "Âl-i İmran",
+    "verseNumber": 103,
+    "arabic": "وَاعْتَصِمُوا بِحَبْلِ اللّٰهِ جَم۪يعاً وَلَا تَفَرَّقُواۖ وَاذْكُرُوا نِعْمَتَ اللّٰهِ عَلَيْكُمْ اِذْ  كُنْتُمْ اَعْدَٓاءً فَاَلَّفَ بَيْنَ قُلُوبِكُمْ فَاَصْبَحْتُمْ بِنِعْمَتِه۪ٓ اِخْوَاناًۚ وَكُنْتُمْ عَلٰى شَفَا حُفْرَةٍ مِنَ النَّارِ فَاَنْقَذَكُمْ مِنْهَاۜ   كَذٰلِكَ يُبَيِّنُ اللّٰهُ لَكُمْ اٰيَاتِه۪ لَعَلَّكُمْ تَهْتَدُونَ",
+    "translation": "Hep birlikte Allah'ın ipine sımsıkı tutunun ve ayrılığa düşmeyin. Allah'ın üzerinizdeki nimetini hatırlayın. Hani bir zamanlar, birbirinize düşmandınız da Onun kalplerinizi kaynaştırması sayesinde kardeş oldunuz. Ve yine ateş çukurunun tam kıyısında bulunuyorken, sizi ona düşmekten O korudu. İşte Allah âyetlerini böyle açıkça ortaya koyuyor ki doğru yolu bulasınız.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/ali-imran-suresi/103-ayet-meali"
+  },
+  {
+    "surahId": 3,
+    "surahName": "Âl-i İmran",
+    "verseNumber": 134,
+    "arabic": "اَلَّذ۪ينَ يُنْفِقُونَ فِي السَّرَّٓاءِ وَالضَّرَّٓاءِ وَالْكَاظِم۪ينَ الْغَيْظَ وَالْعَاف۪ينَ عَنِ النَّاسِۜ وَاللّٰهُ يُحِبُّ الْمُحْسِن۪ينَۚ",
+    "translation": "Onlar, bollukta da darlıkta da infak ederler. Öfkelerini yenerler, insanların kusurlarını bağışlarlar. Allah muhsin olanları sever.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/ali-imran-suresi/134-ayet-meali"
   },
   {
     "surahId": 3,
@@ -72,6 +153,42 @@
     "sourceUrl": "https://acikkuran.com/ali-imran-suresi/159-ayet-meali"
   },
   {
+    "surahId": 3,
+    "surahName": "Âl-i İmran",
+    "verseNumber": 185,
+    "arabic": "كُلُّ نَفْسٍ ذَٓائِقَةُ الْمَوْتِۜ وَاِنَّمَا تُوَفَّوْنَ اُجُورَكُمْ يَوْمَ الْقِيٰمَةِۜ فَمَنْ زُحْزِحَ عَنِ النَّارِ وَاُدْخِلَ الْجَنَّةَ فَقَدْ فَازَۜ وَمَا الْحَيٰوةُ الدُّنْيَٓا اِلَّا مَتَاعُ الْغُرُورِ",
+    "translation": "Her nefis ölümü tadıcıdır. Kıyâmet Günü'nde yaptıklarınızın karşılığı, tam olarak verilecektir. Her kim Cehennem'den uzaklaştırılıp Cennet'e konursa, kuşkusuz o kurtulmuştur. Zaten Dünya hayatı, aldatıcı geçimlikten başka bir şey değildir.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/ali-imran-suresi/185-ayet-meali"
+  },
+  {
+    "surahId": 3,
+    "surahName": "Âl-i İmran",
+    "verseNumber": 190,
+    "arabic": "اِنَّ ف۪ي خَلْقِ السَّمٰوَاتِ وَالْاَرْضِ وَاخْتِلَافِ الَّيْلِ وَالنَّهَارِ لَاٰيَاتٍ لِاُو۬لِي الْاَلْبَابِۚ",
+    "translation": "Kuşkusuz, göklerin ve yerin yaradılışında, gece ile gündüzün art arda gelişinde, sağlıklı düşünenler için kesin kanıtlar vardır.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/ali-imran-suresi/190-ayet-meali"
+  },
+  {
+    "surahId": 4,
+    "surahName": "Nisa",
+    "verseNumber": 36,
+    "arabic": "وَاعْبُدُوا اللّٰهَ وَلَا تُشْرِكُوا بِه۪ شَيْـٔاً وَبِالْوَالِدَيْنِ اِحْسَاناً وَبِذِي الْقُرْبٰى وَالْيَتَامٰى وَالْمَسَاك۪ينِ وَالْجَارِ ذِي الْقُرْبٰى وَالْجَارِ الْجُنُبِ وَالصَّاحِبِ بِالْجَنْبِ وَابْنِ السَّب۪يلِۙ وَمَا مَلَكَتْ اَيْمَانُكُمْۜ اِنَّ اللّٰهَ لَا يُحِبُّ مَنْ كَانَ مُخْتَالاً فَخُوراًۙ",
+    "translation": "Allah'a kulluk edin. Hiçbir şeyi Ona ortak koşmayın. Anne ve babaya, yakın akrabaya, yetimlere, yoksullara, yakın komşuya, uzak komşuya, yakın arkadaşa, yol oğluna, yeminle hak sahibi olduğunuz kimselere iyilik edin. Kuşkusuz Allah, kibirli ve kendini övenleri sevmez.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/nisa-suresi/36-ayet-meali"
+  },
+  {
+    "surahId": 4,
+    "surahName": "Nisa",
+    "verseNumber": 58,
+    "arabic": "اِنَّ اللّٰهَ يَأْمُرُكُمْ اَنْ تُؤَدُّوا الْاَمَانَاتِ اِلٰٓى اَهْلِهَاۙ وَاِذَا حَكَمْتُمْ بَيْنَ النَّاسِ اَنْ تَحْكُمُوا بِالْعَدْلِۜ اِنَّ اللّٰهَ نِعِمَّا يَعِظُـكُمْ بِه۪ۜ اِنَّ اللّٰهَ  كَانَ سَم۪يعاً بَص۪يراً",
+    "translation": "Allah, emanetleri ehline vermenizi ve insanlar arasında hükmettiğiniz zaman adaletle hükmetmenizi buyurmaktadır. Allah, bununla size ne güzel öğüt veriyor. Kuşkusuz, Allah, Her Şeyi Duyan'dır, Her Şeyi Gören'dir.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/nisa-suresi/58-ayet-meali"
+  },
+  {
     "surahId": 4,
     "surahName": "Nisa",
     "verseNumber": 86,
@@ -79,6 +196,24 @@
     "translation": "Size, selâm verildiği zaman, ondan daha iyisiyle veya aynısıyla karşılık verin. Kuşkusuz ki Allah, Her Şeyi Hesaplayan'dır.",
     "translator": "Erhan Aktaş",
     "sourceUrl": "https://acikkuran.com/nisa-suresi/86-ayet-meali"
+  },
+  {
+    "surahId": 4,
+    "surahName": "Nisa",
+    "verseNumber": 135,
+    "arabic": "يَٓا اَيُّهَا الَّذ۪ينَ اٰمَنُوا كُونُوا قَوَّام۪ينَ بِالْقِسْطِ شُهَدَٓاءَ لِلّٰهِ وَلَوْ عَلٰٓى اَنْفُسِكُمْ اَوِ الْوَالِدَيْنِ وَالْاَقْرَب۪ينَۚ اِنْ يَكُنْ غَنِياًّ اَوْ فَق۪يراً فَاللّٰهُ اَوْلٰى بِهِمَا فَلَا تَتَّبِعُوا الْهَوٰٓى اَنْ تَعْدِلُواۚ وَاِنْ تَلْـوُٓ۫ا اَوْ تُعْرِضُوا فَاِنَّ اللّٰهَ كَانَ بِمَا تَعْمَلُونَ خَب۪يراً",
+    "translation": "Ey Îmân Edenler! Kendinizin, anne ve babanızın ve akrabalarınızın aleyhine bile olsa; tanıklık ettiğiniz kimseler, zengin de olsa, fakir de olsa, Allah için hakkâniyetli tanıklar olarak adaleti gerçek anlamıyla yerine getirin. Allah, onlara sizden daha yakındır. Haddi aşarak, tutkunuza tâbi olmayın. Eğer gerçeği çarpıtıp, yüz çevirirseniz, Allah, bütün yaptıklarınızdan haberdardır.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/nisa-suresi/135-ayet-meali"
+  },
+  {
+    "surahId": 5,
+    "surahName": "Maide",
+    "verseNumber": 2,
+    "arabic": "يَٓا اَيُّهَا الَّذ۪ينَ اٰمَنُوا لَا تُحِلُّوا شَعَٓائِرَ اللّٰهِ وَلَا الشَّهْرَ الْحَرَامَ وَلَا الْهَدْيَ وَلَا الْقَلَٓائِدَ وَلَٓا آٰمّ۪ينَ الْبَيْتَ الْحَرَامَ يَبْتَغُونَ فَضْلاً مِنْ رَبِّهِمْ وَرِضْوَاناًۜ وَاِذَا حَلَلْتُمْ فَاصْطَادُواۜ وَلَا يَجْرِمَنَّكُمْ شَنَاٰنُ قَوْمٍ اَنْ صَدُّوكُمْ عَنِ الْمَسْجِدِ الْحَرَامِ اَنْ تَعْتَدُواۢ وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوٰىۖ وَلَا تَعَاوَنُوا عَلَى الْاِثْمِ وَالْعُدْوَانِۖ وَاتَّقُوا اللّٰهَۜ اِنَّ اللّٰهَ شَد۪يدُ الْعِقَابِ",
+    "translation": "Ey Îmân Edenler! Allah'ın işâretlerine, harâm aya, kurbana, gerdanlıklara; Rabb'lerinin lütuf ve rızasını dileyerek Beyt-i Harâm'a gelenlere saygısızlık etmeyin. İhramdan çıktığınız zaman avlanabilirsiniz. Sizi, Mescid-i Harâm'dan alıkoymalarından dolayı bir halka olan kızgınlığınız, aşırı gitmenize neden olmasın. Günah ve düşmanlık üzerinde değil, iyilik ve takvâ üzerinde yardımlaşın. Allah'a karşı takvâlı olun. Kuşkusuz Allah'ın Azâbı çok şiddetlidir.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/maide-suresi/2-ayet-meali"
   },
   {
     "surahId": 5,
@@ -90,6 +225,15 @@
     "sourceUrl": "https://acikkuran.com/maide-suresi/8-ayet-meali"
   },
   {
+    "surahId": 5,
+    "surahName": "Maide",
+    "verseNumber": 32,
+    "arabic": "مِنْ اَجْلِ ذٰلِكَۚۛ  كَتَبْنَا عَلٰى بَن۪ٓي اِسْرَٓائ۪لَ اَنَّهُ مَنْ قَتَلَ نَفْساً بِغَيْرِ نَفْسٍ اَوْ فَسَادٍ فِي الْاَرْضِ فَكَاَنَّمَا قَتَلَ النَّاسَ جَم۪يـعاًۜ وَمَنْ اَحْيَاهَا فَكَاَنَّمَٓا اَحْيَا النَّاسَ جَم۪يعاًۜ وَلَقَدْ جَٓاءَتْهُمْ رُسُلُنَا بِالْبَيِّنَاتِۘ ثُمَّ اِنَّ كَث۪يراً مِنْهُمْ بَعْدَ ذٰلِكَ فِي الْاَرْضِ لَمُسْرِفُونَ",
+    "translation": "Bundan dolayı İsrâîloğulları'na yazdık: \"Kuşkusuz kim, bir cana karşılık olmaksızın veya yeryüzünde bozgunculuk yapmamış birini öldürürse, sanki bütün insanları öldürmüş gibidir. Kim de onu yaşatırsa, sanki bütün insanları yaşatmış gibi olur.\" Resûllerimiz onlara kanıtlayıcı açık bilgilerle geldiği halde onların çoğu bundan sonra da yeryüzünde israf etmektedirler.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/maide-suresi/32-ayet-meali"
+  },
+  {
     "surahId": 6,
     "surahName": "Enam",
     "verseNumber": 59,
@@ -97,6 +241,51 @@
     "translation": "Gaybın anahtarı yalnızca Onun yanındadır. Ondan başka hiç kimse onları bilemez. Karada ve denizde olan her şeyi bilir. Bir yaprak düşse mutlaka onu bilir. Yerin karanlığında tek bir dâne, canlı ve cansız yoktur ki apaçık bir kitâpta olmasın.",
     "translator": "Erhan Aktaş",
     "sourceUrl": "https://acikkuran.com/enam-suresi/59-ayet-meali"
+  },
+  {
+    "surahId": 6,
+    "surahName": "Enam",
+    "verseNumber": 160,
+    "arabic": "مَنْ جَٓاءَ بِالْحَسَنَةِ فَلَهُ عَشْرُ اَمْثَالِهَاۚ وَمَنْ جَٓاءَ بِالسَّيِّئَةِ فَلَا يُجْزٰٓى اِلَّا مِثْلَهَا وَهُمْ لَا يُظْلَمُونَ",
+    "translation": "Kim bir hasenet ile gelirse ona on katı vardır, kim bir kötülük ile gelirse kötülüğü oranında karşılık bulur. Onların hiçbirine haksızlık yapılmaz.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/enam-suresi/160-ayet-meali"
+  },
+  {
+    "surahId": 6,
+    "surahName": "Enam",
+    "verseNumber": 162,
+    "arabic": "قُلْ اِنَّ صَلَات۪ي وَنُسُك۪ي وَمَحْيَايَ وَمَمَات۪ي لِلّٰهِ رَبِّ الْعَالَم۪ينَۙ",
+    "translation": "De ki: \"Benim salâtım, nusûkum, hayatım ve ölümüm âlemlerin Rabb'i olan Allah içindir.\"",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/enam-suresi/162-ayet-meali"
+  },
+  {
+    "surahId": 7,
+    "surahName": "Araf",
+    "verseNumber": 23,
+    "arabic": "قَالَا رَبَّـنَا ظَلَمْنَٓا اَنْفُسَنَا وَاِنْ لَمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ الْخَاسِر۪ينَ",
+    "translation": "\"Ey Rabb'imiz! Biz, kendimize zûlmettik. Eğer bizi bağışlamaz ve merhamet etmezsen hüsrana uğrayanlardan oluruz.\" dediler.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/araf-suresi/23-ayet-meali"
+  },
+  {
+    "surahId": 7,
+    "surahName": "Araf",
+    "verseNumber": 56,
+    "arabic": "وَلَا تُفْسِدُوا فِي الْاَرْضِ بَعْدَ اِصْلَاحِهَا وَادْعُوهُ خَوْفاً وَطَمَعاًۜ اِنَّ رَحْمَتَ اللّٰهِ قَر۪يبٌ مِنَ الْمُحْسِن۪ينَ",
+    "translation": "Ve düzeltildikten sonra, yeryüzünde bozgunculuk yapmayın. Ona endişe ve ümit ile dûa edin. Kuşkusuz Allah'ın rahmeti muhsin olanlara yakındır.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/araf-suresi/56-ayet-meali"
+  },
+  {
+    "surahId": 7,
+    "surahName": "Araf",
+    "verseNumber": 180,
+    "arabic": "وَلِلّٰهِ الْاَسْمَٓاءُ الْحُسْنٰى فَادْعُوهُ بِهَاۖ وَذَرُوا الَّذ۪ينَ يُلْحِدُونَ ف۪ٓي اَسْمَٓائِه۪ۜ سَيُجْزَوْنَ مَا كَانُوا يَعْمَلُونَ",
+    "translation": "En iyi isimler Allah'ındır. Öyleyse Onu, onlarla çağırın. Ona yakışmayan isimlerle çağıran kimseleri bırakın. Onlar, yaptıklarının cezasını görecekler.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/araf-suresi/180-ayet-meali"
   },
   {
     "surahId": 7,
@@ -117,6 +306,15 @@
     "sourceUrl": "https://acikkuran.com/enfal-suresi/46-ayet-meali"
   },
   {
+    "surahId": 8,
+    "surahName": "Enfal",
+    "verseNumber": 61,
+    "arabic": "وَاِنْ جَنَحُوا لِلسَّلْمِ فَاجْنَحْ لَهَا وَتَوَكَّلْ عَلَى اللّٰهِۜ اِنَّهُ هُوَ السَّم۪يعُ الْعَل۪يمُ",
+    "translation": "Eğer onlar barışa yanaşırlarsa, sen de yanaş ve Allah'a tevekkül et. Kuşkusuz O, Her Şeyi Duyan'dır, Her Şeyi Bilen'dir.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/enfal-suresi/61-ayet-meali"
+  },
+  {
     "surahId": 9,
     "surahName": "Tevbe",
     "verseNumber": 51,
@@ -124,6 +322,15 @@
     "translation": "De ki: \"Allah'ın bizim için yazdığından başkası bize erişmez. O, bizim Mevlâmızdır. Öyleyse, Mü'minler, yalnız Allah'a tevekkül etsinler.",
     "translator": "Erhan Aktaş",
     "sourceUrl": "https://acikkuran.com/tevbe-suresi/51-ayet-meali"
+  },
+  {
+    "surahId": 9,
+    "surahName": "Tevbe",
+    "verseNumber": 119,
+    "arabic": "يَٓا اَيُّهَا الَّذ۪ينَ اٰمَنُوا اتَّقُوا اللّٰهَ وَكُونُوا مَعَ الصَّادِق۪ينَ",
+    "translation": "Ey Îmân Edenler! Allah'a karşı takvâ sahibi olun ve sâdıklarla birlikte olun.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/tevbe-suresi/119-ayet-meali"
   },
   {
     "surahId": 10,
@@ -135,6 +342,15 @@
     "sourceUrl": "https://acikkuran.com/yunus-suresi/57-ayet-meali"
   },
   {
+    "surahId": 10,
+    "surahName": "Yunus",
+    "verseNumber": 62,
+    "arabic": "اَلَٓا اِنَّ اَوْلِيَٓاءَ اللّٰهِ لَا خَوْفٌ عَلَيْهِمْ وَلَا هُمْ يَحْزَنُونَۚ",
+    "translation": "İyi bilin ki, Allah'ın velileri için bir korku yoktur, onlar asla üzülmeyeceklerdir.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/yunus-suresi/62-ayet-meali"
+  },
+  {
     "surahId": 11,
     "surahName": "Hud",
     "verseNumber": 6,
@@ -144,6 +360,24 @@
     "sourceUrl": "https://acikkuran.com/hud-suresi/6-ayet-meali"
   },
   {
+    "surahId": 11,
+    "surahName": "Hud",
+    "verseNumber": 88,
+    "arabic": "قَالَ يَا قَوْمِ اَرَاَيْتُمْ اِنْ كُنْتُ عَلٰى بَيِّنَةٍ مِنْ رَبّ۪ي وَرَزَقَن۪ي مِنْهُ رِزْقاً حَسَناًۜ وَمَٓا اُر۪يدُ اَنْ اُخَالِفَكُمْ اِلٰى مَٓا اَنْهٰيكُمْ عَنْهُۜ اِنْ اُر۪يدُ اِلَّا الْاِصْلَاحَ مَا اسْتَطَعْتُۜ وَمَا تَوْف۪يق۪ٓي اِلَّا بِاللّٰهِۜ  عَلَيْهِ تَوَكَّلْتُ وَاِلَيْهِ اُن۪يبُ",
+    "translation": "\"Ey halkım! Bana söyleyin! \"Ya ben Rabb'imden kanıt içeren apaçık bir bilgiye sahipsem; kendinden bana iyi bir rızık vermişse! Vazgeçmenizi istediğim şeyleri, kendim yapmak istemiyorum. Sadece gücümün yettiği kadarıyla düzeltmek istiyorum. Başarım ancak Allah'tandır. Yalnız Ona tevekkül ettim ve yalnız Ona yöneldim.\" dedi.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/hud-suresi/88-ayet-meali"
+  },
+  {
+    "surahId": 11,
+    "surahName": "Hud",
+    "verseNumber": 114,
+    "arabic": "وَاَقِمِ الصَّلٰوةَ طَرَفَيِ النَّهَارِ وَزُلَفاً مِنَ الَّيْلِۜ اِنَّ الْحَسَنَاتِ يُذْهِبْنَ السَّيِّـَٔاتِۜ ذٰلِكَ ذِكْرٰى لِلذَّاكِر۪ينَۚ",
+    "translation": "Gündüzün iki tarafında ve gecenin yakınlarında salâtı ikame et. Muhakkak ki hasenetler kötülükleri giderir. Bu, öğüt alanlar için bir öğüttür.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/hud-suresi/114-ayet-meali"
+  },
+  {
     "surahId": 12,
     "surahName": "Yusuf",
     "verseNumber": 87,
@@ -151,6 +385,24 @@
     "translation": "\"Ey oğullarım! Gidin Yûsuf'u ve kardeşini araştırın. Allah'ın rahmetinden umut kesmeyin; çünkü kâfir bir halktan başkası Onun rahmetinden umudunu kesmez.\"",
     "translator": "Erhan Aktaş",
     "sourceUrl": "https://acikkuran.com/yusuf-suresi/87-ayet-meali"
+  },
+  {
+    "surahId": 12,
+    "surahName": "Yusuf",
+    "verseNumber": 90,
+    "arabic": "قَالُٓوا ءَاِنَّكَ لَاَنْتَ يُوسُفُۜ قَالَ اَنَا۬ يُوسُفُ وَهٰذَٓا اَخ۪يۘ قَدْ مَنَّ اللّٰهُ عَلَيْنَاۜ اِنَّهُ مَنْ يَتَّقِ وَيَصْبِرْ فَاِنَّ اللّٰهَ لَا يُض۪يعُ اَجْرَ الْمُحْسِن۪ينَ",
+    "translation": "\"Yoksa sen Yûsuf musun?\" dediler. \"Ben Yûsuf'um, bu da kardeşim.\" dedi. \"Doğrusu, Allah bizi nimetlendirdi. Çünkü kim takvâlı olur ve sabrederse, o zaman Allah, kesinlikle iyilerin yaptığını karşılıksız bırakmaz.\"",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/yusuf-suresi/90-ayet-meali"
+  },
+  {
+    "surahId": 13,
+    "surahName": "Ra'd",
+    "verseNumber": 11,
+    "arabic": "لَهُ مُعَقِّبَاتٌ مِنْ بَيْنِ يَدَيْهِ وَمِنْ خَلْفِه۪ يَحْفَظُونَهُ مِنْ اَمْرِ اللّٰهِۜ اِنَّ اللّٰهَ لَا يُغَيِّرُ مَا بِقَوْمٍ حَتّٰى يُغَيِّرُوا مَا بِاَنْفُسِهِمْۜ وَاِذَٓا اَرَادَ اللّٰهُ بِقَوْمٍ سُٓوءاً فَلَا مَرَدَّ لَهُۚ وَمَا لَهُمْ مِنْ دُونِه۪ مِنْ وَالٍ",
+    "translation": "Onun gizli açık yaptığı her şeyi izleyenler vardır. Allah'ın işinden olarak onu gözetlerler. Kuşkusuz bir halk kendi durumunu değiştirmedikçe, Allah onların durumunu değiştirmez. Ve Allah, kötü bir halka ceza vermeyi istediğinde hiçbir güç bunu engelleyemez. Onlar için Ondan başka bir veli yoktur.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/rad-suresi/11-ayet-meali"
   },
   {
     "surahId": 13,
@@ -171,6 +423,33 @@
     "sourceUrl": "https://acikkuran.com/ibrahim-suresi/7-ayet-meali"
   },
   {
+    "surahId": 14,
+    "surahName": "İbrahim",
+    "verseNumber": 40,
+    "arabic": "رَبِّ اجْعَلْن۪ي مُق۪يمَ الصَّلٰوةِ وَمِنْ ذُرِّيَّت۪يۗ رَبَّـنَا وَتَقَبَّلْ دُعَٓاءِ",
+    "translation": "\"Rabb'im! Beni ve soyumu salâtı ikame eden kıl. Rabb'imiz isteğimi kabul et.\"",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/ibrahim-suresi/40-ayet-meali"
+  },
+  {
+    "surahId": 15,
+    "surahName": "Hicr",
+    "verseNumber": 99,
+    "arabic": "وَاعْبُدْ رَبَّكَ حَتّٰى يَأْتِيَكَ الْيَق۪ينُ",
+    "translation": "Sana yakîn gelinceye kadar, Rabb'ine kulluk et!",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/hicr-suresi/99-ayet-meali"
+  },
+  {
+    "surahId": 16,
+    "surahName": "Nahl",
+    "verseNumber": 18,
+    "arabic": "وَاِنْ تَعُدُّوا نِعْمَةَ اللّٰهِ لَا تُحْصُوهَاۜ اِنَّ اللّٰهَ لَغَفُورٌ رَح۪يمٌ",
+    "translation": "Eğer Allah'ın nimetlerini sayacak olsanız, onu hesaplayamazsınız. Kuşkusuz, Allah, Çok Bağışlayıcı'dır, Rahmeti Kesintisiz'dir.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/nahl-suresi/18-ayet-meali"
+  },
+  {
     "surahId": 16,
     "surahName": "Nahl",
     "verseNumber": 90,
@@ -178,6 +457,33 @@
     "translation": "Allah; adaleti, ihsanı ve yakınlarınızda olanlara yardım etmeyi, buyurmakta; fahşâdan, münkerden ve beğyiden men etmektedir. İyice anlayıp tutmanız için size öğüt veriyor.",
     "translator": "Erhan Aktaş",
     "sourceUrl": "https://acikkuran.com/nahl-suresi/90-ayet-meali"
+  },
+  {
+    "surahId": 16,
+    "surahName": "Nahl",
+    "verseNumber": 97,
+    "arabic": "مَنْ عَمِلَ صَالِحاً مِنْ ذَكَرٍ اَوْ اُنْثٰى وَهُوَ مُؤْمِنٌ فَلَنُحْيِيَنَّهُ حَيٰوةً طَيِّبَةًۚ وَلَنَجْزِيَنَّهُمْ اَجْرَهُمْ بِاَحْسَنِ مَا كَانُوا يَعْمَلُونَ",
+    "translation": "Erkek ve kadın, Mü'min olarak kim sâlihâtı yaparsa, ona hoş, temiz bir hayat yaşatırız. Kesinlikle yaptıklarının karşılığını daha iyisiyle veririz.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/nahl-suresi/97-ayet-meali"
+  },
+  {
+    "surahId": 17,
+    "surahName": "İsra",
+    "verseNumber": 23,
+    "arabic": "وَقَضٰى رَبُّكَ اَلَّا تَعْبُدُٓوا اِلَّٓا اِيَّاهُ وَبِالْوَالِدَيْنِ اِحْسَاناًۜ اِمَّا يَبْلُغَنَّ عِنْدَكَ الْكِبَرَ اَحَدُهُمَٓا اَوْ كِلَاهُمَا فَلَا تَقُلْ لَهُمَٓا اُفٍّ وَلَا تَنْهَرْهُمَا وَقُلْ لَهُمَا قَوْلاً كَر۪يماً",
+    "translation": "Rabb'in, kendisinden başkasına kul olmamanızı, anne ve babaya iyi davranmanızı kaza etti. Eğer ikisinden birisi veya her ikisi senin yanında yaşlanırlarsa sakın onlara \"öf\" deme, onlara kaba davranma. Ve ikisine de kerim şekilde konuş.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/isra-suresi/23-ayet-meali"
+  },
+  {
+    "surahId": 17,
+    "surahName": "İsra",
+    "verseNumber": 70,
+    "arabic": "وَلَقَدْ كَرَّمْنَا بَن۪ٓي اٰدَمَ وَحَمَلْنَاهُمْ فِي الْبَرِّ وَالْبَحْرِ وَرَزَقْنَاهُمْ مِنَ الطَّيِّبَاتِ وَفَضَّلْنَاهُمْ عَلٰى كَث۪يرٍ مِمَّنْ خَلَقْنَا تَفْض۪يلاً۟",
+    "translation": "Ant olsun ki insanoğlunu kerem sahibi kıldık. Onları karada ve denizde taşıdık. Ve onları temiz şeylerle rızıklandırdık. Onları, yarattıklarımızın birçoğuna üstün kıldık.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/isra-suresi/70-ayet-meali"
   },
   {
     "surahId": 17,
@@ -198,6 +504,24 @@
     "sourceUrl": "https://acikkuran.com/kehf-suresi/10-ayet-meali"
   },
   {
+    "surahId": 18,
+    "surahName": "Kehf",
+    "verseNumber": 46,
+    "arabic": "اَلْمَالُ وَالْبَنُونَ ز۪ينَةُ الْحَيٰوةِ الدُّنْيَاۚ وَالْبَاقِيَاتُ الصَّالِحَاتُ خَيْرٌ عِنْدَ رَبِّكَ ثَوَاباً وَخَيْرٌ اَمَلاً",
+    "translation": "Mal ve çocuklar, Dünya hayatının süsüdür. Kalıcı olan iyi işler ise Rabb'inin yanında daha değerlidir. Ümit bağlama yönünden de daha değerlidir.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/kehf-suresi/46-ayet-meali"
+  },
+  {
+    "surahId": 19,
+    "surahName": "Meryem",
+    "verseNumber": 55,
+    "arabic": "وَكَانَ يَأْمُرُ اَهْلَهُ بِالصَّلٰوةِ وَالزَّكٰوةِۖ وَكَانَ عِنْدَ رَبِّه۪ مَرْضِياًّ",
+    "translation": "Ve o kendisi ile birlikte olanlara salâtı ve zekâtı buyuruyordu. Ve o Rabb'inin yanında kendisinden hoşnut olunmuşlardandı.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/meryem-suresi/55-ayet-meali"
+  },
+  {
     "surahId": 19,
     "surahName": "Meryem",
     "verseNumber": 96,
@@ -205,6 +529,15 @@
     "translation": "Îmân eden ve sâlihâtı yapanları, Rahmân sevilenler kılacaktır.",
     "translator": "Erhan Aktaş",
     "sourceUrl": "https://acikkuran.com/meryem-suresi/96-ayet-meali"
+  },
+  {
+    "surahId": 20,
+    "surahName": "Taha",
+    "verseNumber": 14,
+    "arabic": "اِنَّـن۪ٓي اَنَا اللّٰهُ لَٓا اِلٰهَ اِلَّٓا اَنَا۬ فَاعْبُدْن۪يۙ وَاَقِمِ الصَّلٰوةَ لِذِكْر۪ي",
+    "translation": "\"Ben Allah'ım. Benden başka ilâh yoktur. Öyleyse yalnızca Bana kulluk et. Ve öğüdüm için salâtı ikâme et.\"",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/taha-suresi/14-ayet-meali"
   },
   {
     "surahId": 20,
@@ -218,11 +551,83 @@
   {
     "surahId": 21,
     "surahName": "Enbiya",
+    "verseNumber": 35,
+    "arabic": "كُلُّ نَفْسٍ ذَٓائِقَةُ الْمَوْتِۜ وَنَبْلُوكُمْ بِالشَّرِّ وَالْخَيْرِ فِتْنَةًۜ وَاِلَيْنَا تُرْجَعُونَ",
+    "translation": "Her nefs ölümü tadıcıdır. Sizi sınav olarak, iyilik ve kötülükle sınarız. Ve siz, yalnız Bize döndürüleceksiniz.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/enbiya-suresi/35-ayet-meali"
+  },
+  {
+    "surahId": 21,
+    "surahName": "Enbiya",
+    "verseNumber": 83,
+    "arabic": "وَاَيُّوبَ اِذْ نَادٰى رَبَّهُٓ اَنّ۪ي مَسَّنِيَ الضُّرُّ وَاَنْتَ اَرْحَمُ الرَّاحِم۪ينَۚ",
+    "translation": "Eyyûb'u da an! Hani o: \"Bana bir dert dokundu. Ve Sen, merhamet edenlerin en merhametlisisin.\" diye Rabb'ine seslenmişti.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/enbiya-suresi/83-ayet-meali"
+  },
+  {
+    "surahId": 21,
+    "surahName": "Enbiya",
+    "verseNumber": 87,
+    "arabic": "وَذَا النُّونِ اِذْ ذَهَبَ مُغَاضِباً فَظَنَّ اَنْ لَنْ نَقْدِرَ عَلَيْهِ فَنَادٰى فِي الظُّلُمَاتِ اَنْ لَٓا اِلٰهَ اِلَّٓا اَنْتَ سُبْحَانَكَۗ اِنّ۪ي كُنْتُ مِنَ الظَّالِم۪ينَۚ",
+    "translation": "Ve Zû'n-Nûn'u da an! Hani öfkelenerek gitmişti de kendisini sıkıntıda bırakmayacağımızı sanmıştı. Sonra karanlıklar içinde, \"Senden başka ilâh yoktur! Sen yüceler yücesisin. Ben haksızlık yaptım!\" diye seslenmişti.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/enbiya-suresi/87-ayet-meali"
+  },
+  {
+    "surahId": 21,
+    "surahName": "Enbiya",
     "verseNumber": 107,
     "arabic": "وَمَٓا اَرْسَلْنَاكَ اِلَّا رَحْمَةً لِلْعَالَم۪ينَ",
     "translation": "Biz, seni bütün insanlık için sadece bir rahmet olarak gönderdik.",
     "translator": "Erhan Aktaş",
     "sourceUrl": "https://acikkuran.com/enbiya-suresi/107-ayet-meali"
+  },
+  {
+    "surahId": 22,
+    "surahName": "Hac",
+    "verseNumber": 77,
+    "arabic": "يَٓا اَيُّهَا الَّذ۪ينَ اٰمَنُوا ارْكَعُوا وَاسْجُدُوا وَاعْبُدُوا رَبَّكُمْ وَافْعَلُوا الْخَيْرَ لَعَلَّكُمْ تُفْلِحُونَۚ",
+    "translation": "Ey Îmân Edenler! Rukû edin, secde edin, Rabb'inize kulluk edin, hayır yapın ki kurtuluşa erebilesiniz.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/hac-suresi/77-ayet-meali"
+  },
+  {
+    "surahId": 23,
+    "surahName": "Müminun",
+    "verseNumber": 118,
+    "arabic": "وَقُلْ رَبِّ اغْفِرْ وَارْحَمْ وَاَنْتَ خَيْرُ الرَّاحِم۪ينَ",
+    "translation": "Ve de ki: \"Rabb'im! Bağışla ve merhamet et. Sen merhametlilerin en hayırlısısın.\"",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/muminun-suresi/118-ayet-meali"
+  },
+  {
+    "surahId": 24,
+    "surahName": "Nur",
+    "verseNumber": 22,
+    "arabic": "وَلَا يَأْتَلِ اُو۬لُوا الْفَضْلِ مِنْكُمْ وَالسَّعَةِ اَنْ يُؤْتُٓوا اُو۬لِي الْقُرْبٰى وَالْمَسَاك۪ينَ وَالْمُهَاجِر۪ينَ ف۪ي سَب۪يلِ اللّٰهِۖ وَلْيَعْفُوا وَلْيَصْفَحُواۜ اَلَا تُحِبُّونَ اَنْ يَغْفِرَ اللّٰهُ لَكُمْۜ وَاللّٰهُ غَفُورٌ رَح۪يمٌ",
+    "translation": "Sizden fazilet ve varlık sahibi olanlar, yakınlarına, miskinlere, Allah yolunda hicret edenlere yardım etmeme konusunda yemin etmesinler. Ve artık bağışlayıp hoş görsünler. Allah'ın sizi bağışlamasından mutlu olmaz mısınız? Allah, Çok Bağışlayıcı'dır, Rahmeti Kesintisiz'dir.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/nur-suresi/22-ayet-meali"
+  },
+  {
+    "surahId": 25,
+    "surahName": "Furkan",
+    "verseNumber": 63,
+    "arabic": "وَعِبَادُ الرَّحْمٰنِ الَّذ۪ينَ يَمْشُونَ عَلَى الْاَرْضِ هَوْناً وَاِذَا خَاطَبَهُمُ الْجَاهِلُونَ قَالُوا سَلَاماً",
+    "translation": "Rahmân'ın kulları yeryüzünde alçak gönüllülükle yürürler. Câhiller, onlara laf attıkları zaman, \"Selâm.\" derler.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/furkan-suresi/63-ayet-meali"
+  },
+  {
+    "surahId": 25,
+    "surahName": "Furkan",
+    "verseNumber": 70,
+    "arabic": "اِلَّا مَنْ تَابَ وَاٰمَنَ وَعَمِلَ عَمَلاً صَالِحاً فَاُو۬لٰٓئِكَ يُبَدِّلُ اللّٰهُ سَيِّـَٔاتِهِمْ حَسَنَاتٍۜ وَكَانَ اللّٰهُ غَفُوراً رَح۪يماً",
+    "translation": "Ancak tevbe eden, îmân edip sâlihât yapanlar hariç. Allah onların kötülüklerini iyiliklere çevirir. Allah, Çok Bağışlayıcı'dır, Rahmeti Kesintisiz'dir.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/furkan-suresi/70-ayet-meali"
   },
   {
     "surahId": 25,
@@ -234,6 +639,60 @@
     "sourceUrl": "https://acikkuran.com/furkan-suresi/74-ayet-meali"
   },
   {
+    "surahId": 26,
+    "surahName": "Şuara",
+    "verseNumber": 83,
+    "arabic": "رَبِّ هَبْ ل۪ي حُكْماً وَاَلْحِقْن۪ي بِالصَّالِح۪ينَۙ",
+    "translation": "\"Rabb'im bana karşılıksız hüküm ver ve beni sâlihlerin arasına dâhil et.\"",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/suara-suresi/83-ayet-meali"
+  },
+  {
+    "surahId": 27,
+    "surahName": "Neml",
+    "verseNumber": 62,
+    "arabic": "اَمَّنْ يُج۪يبُ الْمُضْطَرَّ اِذَا دَعَاهُ وَيَكْشِفُ السُّٓوءَ وَيَجْعَلُكُمْ خُلَـفَٓاءَ الْاَرْضِۜ ءَاِلٰهٌ مَعَ اللّٰهِۜ قَل۪يلاً مَا تَذَكَّرُونَۜ",
+    "translation": "Yoksa darda kalanın çağrısına karşılık veren, kötülüğü gideren ve sizi yeryüzünün halîfeleri yapan mı? Allah ile birlikte başka bir ilâh mı? Ne kadar az öğüt alıyorsunuz?",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/neml-suresi/62-ayet-meali"
+  },
+  {
+    "surahId": 28,
+    "surahName": "Kasas",
+    "verseNumber": 77,
+    "arabic": "وَابْتَغِ ف۪يمَٓا اٰتٰيكَ اللّٰهُ الدَّارَ الْاٰخِرَةَ وَلَا تَنْسَ نَص۪يبَكَ مِنَ الدُّنْيَا وَاَحْسِنْ كَمَٓا اَحْسَنَ اللّٰهُ اِلَيْكَ وَلَا تَبْغِ الْفَسَادَ فِي الْاَرْضِۜ اِنَّ اللّٰهَ لَا يُحِبُّ الْمُفْسِد۪ينَ",
+    "translation": "\"Allah'ın sana verdikleri ile Âhiret yurdunu elde etmeye çalış. Ve Dünya'dan da nasibini unutma. Allah'ın sana iyilikte bulunduğu gibi, sen de insanlara iyilikte bulun. Ve yeryüzünde bozgunculuk yapma. Allah, bozguncuları sevmez.\"",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/kasas-suresi/77-ayet-meali"
+  },
+  {
+    "surahId": 28,
+    "surahName": "Kasas",
+    "verseNumber": 83,
+    "arabic": "تِلْكَ الدَّارُ الْاٰخِرَةُ نَجْعَلُهَا لِلَّذ۪ينَ لَا يُر۪يدُونَ عُلُواًّ فِي الْاَرْضِ وَلَا فَسَاداًۜ وَالْعَاقِبَةُ لِلْمُتَّق۪ينَ",
+    "translation": "İşte Âhiret yurdu! Onu, yeryüzünde büyüklük taslamayan ve bozgunculuk yapmayan kimseler için ayırdık. Gelecek takvâ sahiplerinindir.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/kasas-suresi/83-ayet-meali"
+  },
+  {
+    "surahId": 29,
+    "surahName": "Ankebut",
+    "verseNumber": 2,
+    "arabic": "اَحَسِبَ النَّاسُ اَنْ يُتْرَكُٓوا اَنْ يَقُولُٓوا اٰمَنَّا وَهُمْ لَا يُفْتَنُونَ",
+    "translation": "İnsanlar, îmân ettik demekle fitnelendirilmeden bırakılacaklarını mı sanıyorlar.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/ankebut-suresi/2-ayet-meali"
+  },
+  {
+    "surahId": 29,
+    "surahName": "Ankebut",
+    "verseNumber": 45,
+    "arabic": "اُتْلُ مَٓا اُو۫حِيَ اِلَيْكَ مِنَ الْكِتَابِ وَاَقِمِ الصَّلٰوةَۜ اِنَّ الصَّلٰوةَ تَنْهٰى عَنِ الْفَحْشَٓاءِ وَالْمُنْكَرِۜ وَلَذِكْرُ اللّٰهِ  اَكْبَرُۜ  وَاللّٰهُ  يَعْلَمُ  مَا  تَصْنَعُونَ",
+    "translation": "Kitâp'tan sana vahyolunan şeyi oku. Salâtı ikâme et. Salât, fahşâdan ve münkerden alıkoyar. Kesinlikle Allah'ın zikri daha büyüktür. Allah, yaptığınız şeyleri bilir.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/ankebut-suresi/45-ayet-meali"
+  },
+  {
     "surahId": 29,
     "surahName": "Ankebut",
     "verseNumber": 69,
@@ -241,6 +700,24 @@
     "translation": "Biz, Bizim yolumuzda cihâd edenleri elbette yollarımıza iletiriz. Kuşkusuz Allah, muhsinlerle beraberdir.",
     "translator": "Erhan Aktaş",
     "sourceUrl": "https://acikkuran.com/ankebut-suresi/69-ayet-meali"
+  },
+  {
+    "surahId": 30,
+    "surahName": "Rum",
+    "verseNumber": 21,
+    "arabic": "وَمِنْ اٰيَاتِه۪ٓ اَنْ خَلَقَ لَكُمْ مِنْ اَنْفُسِكُمْ اَزْوَاجاً لِتَسْكُـنُٓوا اِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَوَدَّةً وَرَحْمَةًۜ اِنَّ ف۪ي ذٰلِكَ لَاٰيَاتٍ لِقَوْمٍ يَتَفَكَّرُونَ",
+    "translation": "Onun âyetlerinden biri de sizin için kendi cinsinizden eşler yaratmasıdır. Siz, onunla dinginleşir huzur bulursunuz. Birbirinize karşı, aranızda sevgi ve rahmet oluşturdu. Düşünen bir toplum için bunda nice âyetler vardır.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/rum-suresi/21-ayet-meali"
+  },
+  {
+    "surahId": 31,
+    "surahName": "Lokman",
+    "verseNumber": 12,
+    "arabic": "وَلَقَدْ اٰتَيْنَا لُقْمٰنَ الْحِكْمَةَ اَنِ اشْكُرْ لِلّٰهِۜ وَمَنْ يَشْكُرْ فَاِنَّمَا يَشْكُرُ لِنَفْسِه۪ۚ وَمَنْ كَفَرَ فَاِنَّ اللّٰهَ غَنِيٌّ حَم۪يدٌ",
+    "translation": "Ant olsun ki, \"Allah'a şükret.\" diye, Lokmân'a hikmet verdik. Kim şükrederse kendisi için şükreder. Kim de nankörlük ederse bilsin ki Allah kimsenin şükrüne muhtaç değildir. Bütün övgüler Onadır.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/lokman-suresi/12-ayet-meali"
   },
   {
     "surahId": 31,
@@ -252,6 +729,33 @@
     "sourceUrl": "https://acikkuran.com/lokman-suresi/17-ayet-meali"
   },
   {
+    "surahId": 32,
+    "surahName": "Secde",
+    "verseNumber": 15,
+    "arabic": "اِنَّمَا يُؤْمِنُ بِاٰيَاتِنَا الَّذ۪ينَ اِذَا ذُكِّرُوا بِهَا خَرُّوا سُجَّداً وَسَبَّحُوا بِحَمْدِ رَبِّهِمْ وَهُمْ لَا يَسْتَكْبِرُونَ",
+    "translation": "Bizim âyetlerimize Îmân Edenler; kendilerine öğüt verildiği zaman saygı gösterirler ve Rabb'lerini övgü ile yüceltirler. Onlar asla büyüklük taslamazlar.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/secde-suresi/15-ayet-meali"
+  },
+  {
+    "surahId": 33,
+    "surahName": "Ahzab",
+    "verseNumber": 3,
+    "arabic": "وَتَوَكَّلْ عَلَى اللّٰهِۜ وَكَفٰى بِاللّٰهِ وَك۪يلاً",
+    "translation": "Allah'a tevekkül et. Vekil olarak Allah yeter.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/ahzab-suresi/3-ayet-meali"
+  },
+  {
+    "surahId": 33,
+    "surahName": "Ahzab",
+    "verseNumber": 21,
+    "arabic": "لَقَدْ كَانَ لَكُمْ ف۪ي رَسُولِ اللّٰهِ اُسْوَةٌ حَسَنَةٌ لِمَنْ كَانَ يَرْجُوا اللّٰهَ وَالْيَوْمَ الْاٰخِرَ وَذَكَرَ اللّٰهَ كَث۪يراًۜ",
+    "translation": "Ant olsun ki, sizden Allah'a ve Âhiret Günü'ne kavuşmayı uman ve Allah'ı çokça zikredenler için, Allah'ın Resûl'ünde iyi bir örnek vardır.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/ahzab-suresi/21-ayet-meali"
+  },
+  {
     "surahId": 33,
     "surahName": "Ahzab",
     "verseNumber": 41,
@@ -259,6 +763,33 @@
     "translation": "Ey Îmân Edenler! Çok anışla Allah'ı anın.",
     "translator": "Erhan Aktaş",
     "sourceUrl": "https://acikkuran.com/ahzab-suresi/41-ayet-meali"
+  },
+  {
+    "surahId": 33,
+    "surahName": "Ahzab",
+    "verseNumber": 56,
+    "arabic": "اِنَّ اللّٰهَ وَمَلٰٓئِكَتَهُ يُصَلُّونَ عَلَى النَّبِيِّۜ يَٓا اَيُّهَا الَّذ۪ينَ اٰمَنُوا صَلُّوا عَلَيْهِ وَسَلِّمُوا تَسْل۪يماً",
+    "translation": "Kuşkusuz Allah ve melekleri, Nebi'ye salât ederler. Ey Îmân Edenler! Siz de ona salât edin. Tam bir bağlılıkla selam edin.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/ahzab-suresi/56-ayet-meali"
+  },
+  {
+    "surahId": 34,
+    "surahName": "Sebe",
+    "verseNumber": 49,
+    "arabic": "قُلْ جَٓاءَ الْحَقُّ وَمَا يُبْدِئُ الْبَاطِلُ وَمَا يُع۪يدُ",
+    "translation": "De ki: \"Hakk geldi. Artık, Bâtıl ortaya bir şey koyamaz da geri getiremez de.\"",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/sebe-suresi/49-ayet-meali"
+  },
+  {
+    "surahId": 35,
+    "surahName": "Fatir",
+    "verseNumber": 5,
+    "arabic": "يَٓا اَيُّهَا النَّاسُ اِنَّ وَعْدَ اللّٰهِ حَقٌّ فَلَا تَغُرَّنَّكُمُ الْحَيٰوةُ الدُّنْيَا۠ وَلَا يَغُرَّنَّكُمْ بِاللّٰهِ الْغَرُورُ",
+    "translation": "Ey insanlar! Allah'ın sözü gerçektir. Öyleyse, Dünya hayatı sizi aldatmasın! Sakın aldatıcı sizi Allah ile aldatmasın.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/fatir-suresi/5-ayet-meali"
   },
   {
     "surahId": 35,
@@ -272,11 +803,56 @@
   {
     "surahId": 36,
     "surahName": "Yasin",
+    "verseNumber": 11,
+    "arabic": "اِنَّمَا تُنْذِرُ مَنِ اتَّبَعَ الذِّكْرَ وَخَشِيَ الرَّحْمٰنَ بِالْغَيْبِۚ فَبَشِّرْهُ بِمَغْفِرَةٍ وَاَجْرٍ كَر۪يمٍ",
+    "translation": "Sen ancak Zikir'e uyan ve görmediği halde Rahmân'a haşyet duyan kimseyi uyarabilirsin. İşte böylesine bağışlanma ve çok şerefli bir ödülü haber ver.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/yasin-suresi/11-ayet-meali"
+  },
+  {
+    "surahId": 36,
+    "surahName": "Yasin",
     "verseNumber": 82,
     "arabic": "اِنَّـمَٓا اَمْرُهُٓ اِذَٓا اَرَادَ شَيْـٔاً اَنْ يَقُولَ لَهُ كُنْ فَيَكُونُ",
     "translation": "O, bir şey yaratmak istediğinde, ona: \"Ol!\" der. O da hemen oluverir.",
     "translator": "Erhan Aktaş",
     "sourceUrl": "https://acikkuran.com/yasin-suresi/82-ayet-meali"
+  },
+  {
+    "surahId": 37,
+    "surahName": "Saffat",
+    "verseNumber": 180,
+    "arabic": "سُبْحَانَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُونَۚ",
+    "translation": "İzzetin Rabb'i olan Rabb'in, onların nitelediği şeylerden münezzehtir.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/saffat-suresi/180-ayet-meali"
+  },
+  {
+    "surahId": 38,
+    "surahName": "Sad",
+    "verseNumber": 29,
+    "arabic": "كِتَابٌ اَنْزَلْنَاهُ اِلَيْكَ مُبَارَكٌ لِيَدَّبَّرُٓوا اٰيَاتِه۪ وَلِيَتَذَكَّرَ اُو۬لُوا الْاَلْبَابِ",
+    "translation": "Bu; akıl sahiplerinin, âyetlerini düşünüp öğüt almaları için, sana indirdiğimiz kutlu bir Kitâp'tır.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/sad-suresi/29-ayet-meali"
+  },
+  {
+    "surahId": 39,
+    "surahName": "Zümer",
+    "verseNumber": 9,
+    "arabic": "اَمَّنْ هُوَ قَانِتٌ اٰنَٓاءَ الَّيْلِ سَاجِداً وَقَٓائِماً يَحْذَرُ الْاٰخِرَةَ وَيَرْجُوا رَحْمَةَ رَبِّه۪ۜ قُلْ هَلْ يَسْتَوِي الَّذ۪ينَ يَعْلَمُونَ وَالَّذ۪ينَ لَا يَعْلَمُونَۜ اِنَّمَا يَتَذَكَّرُ اُو۬لُوا الْاَلْبَابِ۟",
+    "translation": "Gece saatlerinde secde ederek, kıyâm durarak itaatkâr olan, Âhiret'i hesaba katan ve Rabb'inin rahmetini uman kimse, bu nankörlerle bir tutulur mu hiç? De ki: \"Hiç bilenlerle bilmeyenler bir olur mu?\" Kesinlikle yalnızca temiz akıl sahipleri öğüt alırlar.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/zumer-suresi/9-ayet-meali"
+  },
+  {
+    "surahId": 39,
+    "surahName": "Zümer",
+    "verseNumber": 10,
+    "arabic": "قُلْ يَا عِبَادِ الَّذ۪ينَ اٰمَنُوا اتَّقُوا رَبَّكُمْۜ لِلَّذ۪ينَ اَحْسَنُوا ف۪ي هٰذِهِ الدُّنْيَا حَسَنَةٌۜ وَاَرْضُ اللّٰهِ وَاسِعَةٌۜ اِنَّمَا يُوَفَّى الصَّابِرُونَ اَجْرَهُمْ بِغَيْرِ حِسَابٍ",
+    "translation": "De ki: \"Ey îmân eden kullar! Rabb'inize karşı takvâlı olun. Bu Dünya'da, iyi olanlar için iyilik vardır. Allah'ın arzı geniştir. Ancak sabredenlere ödülleri hesapsız ödenir.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/zumer-suresi/10-ayet-meali"
   },
   {
     "surahId": 39,
@@ -290,11 +866,29 @@
   {
     "surahId": 40,
     "surahName": "Mümin",
+    "verseNumber": 19,
+    "arabic": "يَعْلَمُ خَٓائِنَةَ الْاَعْيُنِ وَمَا تُخْفِي الصُّدُورُ",
+    "translation": "O, bakışlardaki art niyeti ve göğüslerin gizlediğini bilir.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/mumin-suresi/19-ayet-meali"
+  },
+  {
+    "surahId": 40,
+    "surahName": "Mümin",
     "verseNumber": 60,
     "arabic": "وَقَالَ رَبُّكُمُ ادْعُون۪ٓي اَسْتَجِبْ لَكُمْۜ اِنَّ الَّذ۪ينَ يَسْتَكْبِرُونَ عَنْ عِبَادَت۪ي سَيَدْخُلُونَ جَهَنَّمَ دَاخِر۪ينَ۟",
     "translation": "Rabb'iniz: \"Bana dûa edin ki size karşılık vereyim. Bana kulluk etmeye büyüklenenler, horlanmış olarak Cehennem'e gireceklerdir.\" dedi.",
     "translator": "Erhan Aktaş",
     "sourceUrl": "https://acikkuran.com/mumin-suresi/60-ayet-meali"
+  },
+  {
+    "surahId": 41,
+    "surahName": "Fussilet",
+    "verseNumber": 30,
+    "arabic": "اِنَّ الَّذ۪ينَ قَالُوا رَبُّنَا اللّٰهُ ثُمَّ اسْتَقَامُوا تَـتَنَزَّلُ عَلَيْهِمُ الْمَلٰٓئِكَةُ اَلَّا تَخَافُوا وَلَا تَحْزَنُوا وَاَبْشِرُوا بِالْجَنَّةِ الَّت۪ي كُنْتُمْ تُوعَدُونَ",
+    "translation": "\"Rabb'imiz Allah'tır.\" deyip, dosdoğru olanlara gelince, onlara melekler gelerek: \"Korkmayın ve üzülmeyin. Söz verildiğiniz Cennet'le sevinin!\" derler.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/fussilet-suresi/30-ayet-meali"
   },
   {
     "surahId": 41,
@@ -315,6 +909,96 @@
     "sourceUrl": "https://acikkuran.com/sura-suresi/25-ayet-meali"
   },
   {
+    "surahId": 42,
+    "surahName": "Şura",
+    "verseNumber": 30,
+    "arabic": "وَمَٓا اَصَابَكُمْ مِنْ مُص۪يبَةٍ فَبِمَا كَسَبَتْ اَيْد۪يكُمْ وَيَعْفُوا عَنْ كَث۪يرٍۜ",
+    "translation": "Size isabet eden musibet kendi ellerinizle yaptığınız şeyler yüzündendir. O, çoğuna da engel oluyor.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/sura-suresi/30-ayet-meali"
+  },
+  {
+    "surahId": 43,
+    "surahName": "Zuhruf",
+    "verseNumber": 89,
+    "arabic": "فَاصْفَحْ عَنْهُمْ وَقُلْ سَلَامٌۜ فَسَوْفَ يَعْلَمُونَ",
+    "translation": "Onları kendi hallerine bırak: \"Selâm olsun.\" de. Yakında gerçeği görecekler.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/zuhruf-suresi/89-ayet-meali"
+  },
+  {
+    "surahId": 45,
+    "surahName": "Casiye",
+    "verseNumber": 13,
+    "arabic": "وَسَخَّرَ لَكُمْ مَا فِي السَّمٰوَاتِ وَمَا فِي الْاَرْضِ جَم۪يعاً مِنْهُۜ اِنَّ ف۪ي ذٰلِكَ لَاٰيَاتٍ لِقَوْمٍ يَتَفَكَّرُونَ",
+    "translation": "Göklerde ve yeryüzünde bulunan her şeyi Kendi lütfundan sizin yararlanmanıza sunmuştur. Bunda düşünen bir toplum için âyetler vardır.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/casiye-suresi/13-ayet-meali"
+  },
+  {
+    "surahId": 46,
+    "surahName": "Ahkaf",
+    "verseNumber": 31,
+    "arabic": "يَا قَوْمَنَٓا اَج۪يبُوا دَاعِيَ اللّٰهِ وَاٰمِنُوا بِه۪ يَغْفِرْ لَكُمْ مِنْ ذُنُوبِكُمْ وَيُجِرْكُمْ مِنْ عَذَابٍ اَل۪يمٍ",
+    "translation": "\"Ey halkımız! Allah'ın davetçisine uyun ve Allah'a îmân edin ki suçlarınızı bağışlasın ve sizi acıklı bir azâptan korusun.\"",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/ahkaf-suresi/31-ayet-meali"
+  },
+  {
+    "surahId": 47,
+    "surahName": "Muhammed",
+    "verseNumber": 7,
+    "arabic": "يَٓا اَيُّهَا الَّذ۪ينَ اٰمَنُٓوا اِنْ تَنْصُرُوا اللّٰهَ يَنْصُرْكُمْ وَيُثَبِّتْ اَقْدَامَكُمْ",
+    "translation": "Ey Îmân Edenler! Eğer siz Allah'a yardım ederseniz, O da size yardım eder. Ayaklarınızı sabit kılar.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/muhammed-suresi/7-ayet-meali"
+  },
+  {
+    "surahId": 48,
+    "surahName": "Fetih",
+    "verseNumber": 4,
+    "arabic": "هُوَ الَّـذ۪ٓي اَنْزَلَ السَّك۪ينَةَ ف۪ي قُلُوبِ الْمُؤْمِن۪ينَ لِيَزْدَادُٓوا ا۪يمَاناً مَعَ ا۪يمَانِهِمْۜ وَلِلّٰهِ جُنُودُ السَّمٰوَاتِ وَالْاَرْضِۜ وَكَانَ اللّٰهُ عَل۪يماً حَك۪يماًۙ",
+    "translation": "Îmânları artsın diye, Îmân Edenlerin kalbine sükûnet indiren Odur. Göklerin ve yerin güçleri Allah'ındır. Allah, Her Şeyi Bilen'dir, En İyi Hüküm Veren'dir.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/fetih-suresi/4-ayet-meali"
+  },
+  {
+    "surahId": 49,
+    "surahName": "Hucurat",
+    "verseNumber": 10,
+    "arabic": "اِنَّمَا الْمُؤْمِنُونَ اِخْوَةٌ فَاَصْلِحُوا بَيْنَ اَخَوَيْكُمْ وَاتَّقُوا اللّٰهَ لَعَلَّكُمْ تُرْحَمُونَ۟",
+    "translation": "Îmân Edenler ancak kardeştir. Öyleyse kardeşlerinizin arasını düzeltin. Allah için takvâ sahibi olun. Umulur ki böylece merhamet olunursunuz.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/hucurat-suresi/10-ayet-meali"
+  },
+  {
+    "surahId": 49,
+    "surahName": "Hucurat",
+    "verseNumber": 13,
+    "arabic": "يَٓا اَيُّهَا النَّاسُ اِنَّا خَلَقْنَاكُمْ مِنْ ذَكَرٍ وَاُنْثٰى وَجَعَلْنَاكُمْ شُعُوباً وَقَـبَٓائِلَ لِتَعَارَفُواۜ اِنَّ اَكْرَمَكُمْ عِنْدَ اللّٰهِ اَتْقٰيكُمْۜ اِنَّ اللّٰهَ عَل۪يمٌ خَب۪يرٌ",
+    "translation": "Ey insanlar! Sizi bir erkek ve bir dişiden yarattık. Birbirinizle tanışmanız için sizi kabilelere ve sülalelere ayırdık. Allah'ın yanında en kerim olanınız, en çok takvâ sahibi olanınızdır. Kuşkusuz Allah, Her Şeyi Bilen'dir, Her Şeyden Haberdar'dır.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/hucurat-suresi/13-ayet-meali"
+  },
+  {
+    "surahId": 50,
+    "surahName": "Kaf",
+    "verseNumber": 16,
+    "arabic": "وَلَقَدْ خَلَقْنَا الْاِنْسَانَ وَنَعْلَمُ مَا تُوَسْوِسُ بِه۪ نَفْسُهُۚ وَنَحْنُ اَقْرَبُ اِلَيْهِ مِنْ حَبْلِ الْوَر۪يدِ",
+    "translation": "Ant olsun ki insanı Biz yarattık. Nefsinin ona neler fısıldadığını biliriz. Ve Biz ona \"habl-i verîd\"ten daha yakınız.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/kaf-suresi/16-ayet-meali"
+  },
+  {
+    "surahId": 51,
+    "surahName": "Zariyat",
+    "verseNumber": 55,
+    "arabic": "وَذَكِّرْ فَاِنَّ الذِّكْرٰى تَنْفَعُ الْمُؤْمِن۪ينَ",
+    "translation": "Öğüt ver; kuşkusuz ki öğüt Mü'minlere fayda verir.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/zariyat-suresi/55-ayet-meali"
+  },
+  {
     "surahId": 51,
     "surahName": "Zariyat",
     "verseNumber": 56,
@@ -322,6 +1006,33 @@
     "translation": "Ben, cinni ve insi yalnızca bana kulluk etsinler diye yarattım.",
     "translator": "Erhan Aktaş",
     "sourceUrl": "https://acikkuran.com/zariyat-suresi/56-ayet-meali"
+  },
+  {
+    "surahId": 52,
+    "surahName": "Tur",
+    "verseNumber": 28,
+    "arabic": "اِنَّا كُنَّا مِنْ قَبْلُ نَدْعُوهُۜ اِنَّهُ هُوَ الْبَرُّ الرَّح۪يمُ۟",
+    "translation": "\"İyi ki daha önce yalnızca Ona yöneldik. Kuşkusuz ki O, İyilik Yapan'dır, Rahmeti Kesintisiz'dir.\"",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/tur-suresi/28-ayet-meali"
+  },
+  {
+    "surahId": 53,
+    "surahName": "Necm",
+    "verseNumber": 43,
+    "arabic": "وَاَنَّهُ هُوَ اَضْحَكَ وَاَبْكٰىۙ",
+    "translation": "Güldüren de ağlatan da Odur.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/necm-suresi/43-ayet-meali"
+  },
+  {
+    "surahId": 54,
+    "surahName": "Kamer",
+    "verseNumber": 17,
+    "arabic": "وَلَقَدْ يَسَّرْنَا الْقُرْاٰنَ لِلذِّكْرِ فَهَلْ مِنْ مُدَّكِرٍ",
+    "translation": "Ant olsun Biz, Kur'an'ı öğüt alınsın diye kolaylaştırdık. Var mı öğüt alıp düşünen?",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/kamer-suresi/17-ayet-meali"
   },
   {
     "surahId": 55,
@@ -333,6 +1044,24 @@
     "sourceUrl": "https://acikkuran.com/rahman-suresi/13-ayet-meali"
   },
   {
+    "surahId": 55,
+    "surahName": "Rahman",
+    "verseNumber": 27,
+    "arabic": "وَيَبْقٰى وَجْهُ رَبِّكَ ذُوالْجَلَالِ وَالْاِكْرَامِۚ",
+    "translation": "Kalıcı olan yalnız Celâl ve İkrâm Sahibi Rabb'inin kendisidir.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/rahman-suresi/27-ayet-meali"
+  },
+  {
+    "surahId": 56,
+    "surahName": "Vakıa",
+    "verseNumber": 77,
+    "arabic": "اِنَّهُ لَقُرْاٰنٌ كَر۪يمٌۙ",
+    "translation": "Kuşkusuz o, kesinlikle Kerim bir Kur'an'dır.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/vakia-suresi/77-ayet-meali"
+  },
+  {
     "surahId": 56,
     "surahName": "Vakıa",
     "verseNumber": 96,
@@ -340,6 +1069,105 @@
     "translation": "O halde Azim Rabb'inin adını tesbîh et.",
     "translator": "Erhan Aktaş",
     "sourceUrl": "https://acikkuran.com/vakia-suresi/96-ayet-meali"
+  },
+  {
+    "surahId": 57,
+    "surahName": "Hadid",
+    "verseNumber": 3,
+    "arabic": "هُوَ الْاَوَّلُ وَالْاٰخِرُ وَالظَّاهِرُ وَالْبَاطِنُۚ وَهُوَ بِكُلِّ شَيْءٍ عَل۪يمٌ",
+    "translation": "O, Evvel'dir ve Âhir'dir; Zâhir'dir, Bâtın'dır. Ve O, Her Şeyi En İyi Bilen'dir.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/hadid-suresi/3-ayet-meali"
+  },
+  {
+    "surahId": 57,
+    "surahName": "Hadid",
+    "verseNumber": 21,
+    "arabic": "سَابِقُٓوا اِلٰى مَغْفِرَةٍ مِنْ رَبِّكُمْ وَجَنَّةٍ عَرْضُهَا كَعَرْضِ السَّمَٓاءِ وَالْاَرْضِۙ اُعِدَّتْ لِلَّذ۪ينَ اٰمَنُوا بِاللّٰهِ وَرُسُلِه۪ۜ ذٰلِكَ فَضْلُ اللّٰهِ يُؤْت۪يهِ مَنْ يَشَٓاءُۜ وَاللّٰهُ ذُوالْفَضْلِ الْعَظ۪يمِ",
+    "translation": "Rabb'inizin bağışlamasını, Allah'a ve Resûllerine Îmân Edenler için hazırlanmış, genişliği gökle yerin genişliği gibi olan Cennet'i kazanmak için yarışın. İşte bu, Allah'ın lütfudur. Onu hak edene verir. Ve Allah, büyük lütuf sahibidir.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/hadid-suresi/21-ayet-meali"
+  },
+  {
+    "surahId": 58,
+    "surahName": "Mücadele",
+    "verseNumber": 11,
+    "arabic": "يَٓا اَيُّهَا الَّذ۪ينَ اٰمَنُٓوا اِذَا ق۪يلَ لَكُمْ تَفَسَّحُوا فِي الْمَجَالِسِ فَافْسَحُوا يَفْسَحِ اللّٰهُ لَكُمْۚ وَاِذَا ق۪يلَ انْشُزُوا فَانْشُزُوا يَرْفَعِ اللّٰهُ الَّذ۪ينَ اٰمَنُوا مِنْكُمْۙ وَالَّذ۪ينَ اُو۫تُوا الْعِلْمَ دَرَجَاتٍۜ وَاللّٰهُ بِمَا تَعْمَلُونَ خَب۪يرٌ",
+    "translation": "Ey Îmân Edenler! Meclislerde size: \"Yer açın!\" denildiği zaman, hemen yer açın. Allah da size yer açar. \"Dağılın!\" denildiği zaman da hemen dağılın! Allah, sizden Îmân Edenlerin ve ilim verilmiş olanların derecelerini yükseltir. Allah, yaptığınız Her Şeyden Haberdardır.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/mucadele-suresi/11-ayet-meali"
+  },
+  {
+    "surahId": 59,
+    "surahName": "Haşr",
+    "verseNumber": 10,
+    "arabic": "وَالَّذ۪ينَ جَٓاؤُ۫ مِنْ بَعْدِهِمْ يَقُولُونَ رَبَّـنَا اغْفِرْ لَنَا وَلِاِخْوَانِنَا الَّذ۪ينَ سَبَقُونَا بِالْا۪يمَانِ وَلَا تَجْعَلْ ف۪ي قُلُوبِنَا غِلاًّ لِلَّذ۪ينَ اٰمَنُوا رَبَّـنَٓا اِنَّكَ رَؤُ۫فٌ رَح۪يمٌ۟",
+    "translation": "Onlardan sonra gelenler: \"Rabb'imiz! Bizi ve Îmân'da bize öncülük eden kardeşlerimizi bağışla. Kalplerimizde Îmân Edenlere karşı kin bırakma. Rabb'imiz! Kuşkusuz Sen Çok Şefkatli, Rahmeti Kesintisizsin.\" derler.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/hasr-suresi/10-ayet-meali"
+  },
+  {
+    "surahId": 59,
+    "surahName": "Haşr",
+    "verseNumber": 18,
+    "arabic": "يَٓا اَيُّهَا الَّذ۪ينَ اٰمَنُوا اتَّقُوا اللّٰهَ وَلْتَنْظُرْ نَفْسٌ مَا قَدَّمَتْ لِغَدٍۚ وَاتَّقُوا اللّٰهَۜ اِنَّ اللّٰهَ خَب۪يرٌ بِمَا تَعْمَلُونَ",
+    "translation": "Ey Îmân Edenler! Allah'a karşı takvâ sahibi olun! Herkes yarın için ne hazırladığına baksın! Allah'a karşı takvâ sahibi olun. Kuşkusuz ki Allah, yaptıklarınızdan haberdardır.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/hasr-suresi/18-ayet-meali"
+  },
+  {
+    "surahId": 60,
+    "surahName": "Mümtehine",
+    "verseNumber": 8,
+    "arabic": "لَا يَنْهٰيكُمُ اللّٰهُ عَنِ الَّذ۪ينَ لَمْ يُقَاتِلُوكُمْ فِي الدّ۪ينِ وَلَمْ يُخْرِجُوكُمْ مِنْ دِيَارِكُمْ اَنْ تَـبَرُّوهُمْ وَتُقْسِطُٓوا اِلَيْهِمْۜ  اِنَّ اللّٰهَ يُحِبُّ الْمُقْسِط۪ينَ",
+    "translation": "Allah; sizi, din konusunda sizinle savaşmayan ve sizi yurdunuzdan çıkarmayan kimselere iyilik yapmaktan, onlara karşı hak neyse onu yapmaktan alıkoymaz. Kuşkusuz ki Allah, haktan ve haklıdan yana olanları sever.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/mumtehine-suresi/8-ayet-meali"
+  },
+  {
+    "surahId": 62,
+    "surahName": "Cuma",
+    "verseNumber": 9,
+    "arabic": "يَٓا اَيُّهَا الَّذ۪ينَ اٰمَنُٓوا اِذَا نُودِيَ لِلصَّلٰوةِ مِنْ يَوْمِ الْجُمُعَةِ فَاسْعَوْا اِلٰى ذِكْرِ اللّٰهِ وَذَرُوا الْبَيْعَۜ ذٰلِكُمْ خَيْرٌ لَكُمْ اِنْ كُنْتُمْ تَعْلَمُونَ",
+    "translation": "Ey Îmân Edenler! Cuma günü salât için seslenildiği zaman, alışverişi bırakıp, hemen Allah'ın öğüdüne koşun. Eğer bilirseniz, bu, sizin için hayırlı olandır.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/cuma-suresi/9-ayet-meali"
+  },
+  {
+    "surahId": 63,
+    "surahName": "Münafikun",
+    "verseNumber": 9,
+    "arabic": "يَٓا اَيُّهَا الَّذ۪ينَ اٰمَنُوا لَا تُلْهِكُمْ اَمْوَالُكُمْ وَلَٓا اَوْلَادُكُمْ عَنْ ذِكْرِ اللّٰهِۚ وَمَنْ يَفْعَلْ ذٰلِكَ فَاُو۬لٰٓئِكَ هُمُ الْخَاسِرُونَ",
+    "translation": "Ey Îmân Edenler! Mallarınız ve çocuklarınız, sizi, Allah'ın öğütlerini dinlemekten alıkoymasın. Kimler bunu yaparsa, bilsinler ki asıl kaybedenler onlardır.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/munafikun-suresi/9-ayet-meali"
+  },
+  {
+    "surahId": 64,
+    "surahName": "Tegabun",
+    "verseNumber": 11,
+    "arabic": "مَٓا اَصَابَ مِنْ مُص۪يبَةٍ اِلَّا بِاِذْنِ اللّٰهِۜ وَمَنْ يُؤْمِنْ بِاللّٰهِ يَهْدِ قَلْبَهُۜ وَاللّٰهُ بِكُلِّ شَيْءٍ عَل۪يمٌ",
+    "translation": "Allah'ın izni dışında hiçbir musibet isabet etmez. Kim Allah'a îmân ederse, Allah, onun kalbini doğruya yöneltir. Allah, Her Şeyi En İyi Bilen'dir.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/tegabun-suresi/11-ayet-meali"
+  },
+  {
+    "surahId": 65,
+    "surahName": "Talak",
+    "verseNumber": 3,
+    "arabic": "وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُۜ وَمَنْ يَتَوَكَّلْ عَلَى اللّٰهِ فَهُوَ حَسْبُهُۜ اِنَّ اللّٰهَ بَالِغُ اَمْرِه۪ۜ قَدْ جَعَلَ اللّٰهُ لِكُلِّ شَيْءٍ قَدْراً",
+    "translation": "Ve Allah, ona ummadığı yerden rızık verir. Kim Allah'a tevekkül ederse, O, ona yeter. Kuşkusuz Allah, buyruğunu yerine getirir. Allah, her şey için bir ölçü belirlemiştir.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/talak-suresi/3-ayet-meali"
+  },
+  {
+    "surahId": 66,
+    "surahName": "Tahrim",
+    "verseNumber": 11,
+    "arabic": "وَضَرَبَ اللّٰهُ مَثَلاً لِلَّذ۪ينَ اٰمَنُوا امْرَاَتَ فِرْعَوْنَۢ اِذْ قَالَتْ رَبِّ ابْنِ ل۪ي عِنْدَكَ بَيْتاً فِي الْجَنَّةِ وَنَجِّن۪ي مِنْ فِرْعَوْنَ وَعَمَلِه۪ وَنَجِّن۪ي مِنَ الْقَوْمِ الظَّالِم۪ينَۙ",
+    "translation": "Allah, îmân eden kimselere, Firavun'un hanımını örnek verdi. Hani o, \"Rabb'im! Katında, benim için Cennet'te bir ev yap. Beni Firavun ve yaptıklarından kurtar. Ve zâlimler topluluğundan beni kurtar.\" demişti.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/tahrim-suresi/11-ayet-meali"
   },
   {
     "surahId": 67,
@@ -351,6 +1179,186 @@
     "sourceUrl": "https://acikkuran.com/mulk-suresi/2-ayet-meali"
   },
   {
+    "surahId": 67,
+    "surahName": "Mülk",
+    "verseNumber": 15,
+    "arabic": "هُوَ الَّذ۪ي جَعَلَ لَكُمُ الْاَرْضَ ذَلُولاً فَامْشُوا ف۪ي مَنَاكِبِهَا وَكُلُوا مِنْ رِزْقِه۪ۜ  وَاِلَيْهِ النُّشُورُ",
+    "translation": "Yeryüzünü size boyun eğdiren Odur. Artık onun üzerinde dilediğinizce dolaşın ve Onun rızkından yiyin. Sonunda dönüş Onadır.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/mulk-suresi/15-ayet-meali"
+  },
+  {
+    "surahId": 68,
+    "surahName": "Kalem",
+    "verseNumber": 4,
+    "arabic": "وَاِنَّكَ لَعَلٰى خُلُقٍ عَظ۪يمٍ",
+    "translation": "Sen, kesinlikle büyük bir ahlâk üzerindesin.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/kalem-suresi/4-ayet-meali"
+  },
+  {
+    "surahId": 69,
+    "surahName": "Hakka",
+    "verseNumber": 52,
+    "arabic": "فَسَبِّحْ بِاسْمِ رَبِّكَ الْعَظ۪يمِ",
+    "translation": "O halde Azîm Rabb'inin adını tesbîh et.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/hakka-suresi/52-ayet-meali"
+  },
+  {
+    "surahId": 71,
+    "surahName": "Nuh",
+    "verseNumber": 10,
+    "arabic": "فَقُلْتُ اسْتَغْفِرُوا رَبَّكُمْ اِنَّهُ  كَانَ غَفَّاراًۙ",
+    "translation": "\"Rabb'inizden bağışlanma dileyin. Kuşkusuz O, çok bağışlayandır.\" dedim.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/nuh-suresi/10-ayet-meali"
+  },
+  {
+    "surahId": 72,
+    "surahName": "Cin",
+    "verseNumber": 18,
+    "arabic": "وَاَنَّ الْمَسَاجِدَ لِلّٰهِ فَلَا تَدْعُوا مَعَ اللّٰهِ اَحَداًۙ",
+    "translation": "Mescitler Allah içindir. O halde Allah'ın yanı sıra başka bir kimseye çağrıda bulunmayın.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/cin-suresi/18-ayet-meali"
+  },
+  {
+    "surahId": 73,
+    "surahName": "Müzzemmil",
+    "verseNumber": 8,
+    "arabic": "وَاذْكُرِ اسْمَ رَبِّكَ وَتَبَتَّلْ اِلَيْهِ تَبْت۪يلاًۜ",
+    "translation": "Rabb'inin adını an ve bütün benliğinle yalnızca Ona yönel.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/muzzemmil-suresi/8-ayet-meali"
+  },
+  {
+    "surahId": 74,
+    "surahName": "Müddessir",
+    "verseNumber": 7,
+    "arabic": "وَلِرَبِّكَ فَاصْبِرْۜ",
+    "translation": "Rabb'in için sabret.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/muddessir-suresi/7-ayet-meali"
+  },
+  {
+    "surahId": 75,
+    "surahName": "Kıyame",
+    "verseNumber": 40,
+    "arabic": "اَلَيْسَ ذٰلِكَ بِقَادِرٍ عَلٰٓى اَنْ يُحْيِيَ الْمَوْتٰى",
+    "translation": "İşte bütün bunları yapanın, ölüleri diriltmeye gücü yetmez mi?",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/kiyame-suresi/40-ayet-meali"
+  },
+  {
+    "surahId": 76,
+    "surahName": "İnsan",
+    "verseNumber": 9,
+    "arabic": "اِنَّمَا نُطْعِمُكُمْ لِوَجْهِ اللّٰهِ لَا نُر۪يدُ مِنْكُمْ جَزَٓاءً وَلَا شُكُوراً",
+    "translation": "\"Biz, sizi yalnızca Allah için doyuruyoruz. Sizden bir karşılık veya bir teşekkür beklemiyoruz.\"",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/insan-suresi/9-ayet-meali"
+  },
+  {
+    "surahId": 77,
+    "surahName": "Mürselat",
+    "verseNumber": 50,
+    "arabic": "فَبِاَيِّ حَد۪يثٍ بَعْدَهُ يُؤْمِنُونَ",
+    "translation": "Artık bundan başka hangi hadise inanacaklar?",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/murselat-suresi/50-ayet-meali"
+  },
+  {
+    "surahId": 80,
+    "surahName": "Abese",
+    "verseNumber": 24,
+    "arabic": "فَلْيَنْظُرِ الْاِنْسَانُ اِلٰى طَعَامِه۪ۙ",
+    "translation": "O insan yiyeceğine bir baksın!",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/abese-suresi/24-ayet-meali"
+  },
+  {
+    "surahId": 81,
+    "surahName": "Tekvir",
+    "verseNumber": 29,
+    "arabic": "وَمَا تَشَٓاؤُ۫نَ اِلَّٓا اَنْ يَشَٓاءَ اللّٰهُ رَبُّ الْعَالَم۪ينَ",
+    "translation": "Âlemlerin Rabb'i Allah dilemedikçe siz dileyemezsiniz.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/tekvir-suresi/29-ayet-meali"
+  },
+  {
+    "surahId": 82,
+    "surahName": "İnfitar",
+    "verseNumber": 6,
+    "arabic": "يَٓا اَيُّهَا الْاِنْسَانُ مَا غَرَّكَ بِرَبِّكَ الْـكَر۪يمِۙ",
+    "translation": "Ey insan! Kerim olan Rabb'ine karşı seni aldatan nedir?",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/infitar-suresi/6-ayet-meali"
+  },
+  {
+    "surahId": 84,
+    "surahName": "İnşikak",
+    "verseNumber": 6,
+    "arabic": "يَٓا اَيُّهَا الْاِنْسَانُ اِنَّكَ كَادِحٌ اِلٰى رَبِّكَ كَدْحاً فَمُلَاق۪يهِۚ",
+    "translation": "Ey insan! Rabb'ine kavuşuncaya kadar didinip duracak ve sonunda Ona kavuşacaksın.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/insikak-suresi/6-ayet-meali"
+  },
+  {
+    "surahId": 85,
+    "surahName": "Büruc",
+    "verseNumber": 14,
+    "arabic": "وَهُوَ الْغَفُورُ الْوَدُودُۙ",
+    "translation": "O, Çok Bağışlayan'dır, Çok Seven'dir.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/buruc-suresi/14-ayet-meali"
+  },
+  {
+    "surahId": 86,
+    "surahName": "Tarık",
+    "verseNumber": 8,
+    "arabic": "اِنَّهُ عَلٰى رَجْعِه۪ لَقَادِرٌۜ",
+    "translation": "Kuşkusuz O, onu yeniden diriltmeye elbette kâdirdir.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/tarik-suresi/8-ayet-meali"
+  },
+  {
+    "surahId": 87,
+    "surahName": "Ala",
+    "verseNumber": 1,
+    "arabic": "سَبِّحِ اسْمَ رَبِّكَ الْاَعْلٰىۙ",
+    "translation": "Rabb'inin yüce adını tesbîh et.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/ala-suresi/1-ayet-meali"
+  },
+  {
+    "surahId": 88,
+    "surahName": "Gaşiye",
+    "verseNumber": 21,
+    "arabic": "فَذَكِّرْ اِنَّـمَٓا اَنْتَ مُذَكِّرٌۜ",
+    "translation": "Öğüt ver; sen yalnızca öğüt vericisin.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/gasiye-suresi/21-ayet-meali"
+  },
+  {
+    "surahId": 89,
+    "surahName": "Fecr",
+    "verseNumber": 28,
+    "arabic": "اِرْجِع۪ٓي اِلٰى رَبِّكِ رَاضِيَةً مَرْضِيَّةًۚ",
+    "translation": "\"Rızasını kazanarak, razı olarak Rabb'ine dön.\"",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/fecr-suresi/28-ayet-meali"
+  },
+  {
+    "surahId": 91,
+    "surahName": "Şems",
+    "verseNumber": 9,
+    "arabic": "قَدْ اَفْلَحَ مَنْ زَكّٰيهَاۙۖ",
+    "translation": "Elbette zekkâ eden kurtuluşa ermiştir.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/sems-suresi/9-ayet-meali"
+  },
+  {
     "surahId": 93,
     "surahName": "Duha",
     "verseNumber": 5,
@@ -358,6 +1366,15 @@
     "translation": "Yakında Rabb'in sana verecek, sen de hoşnut olacaksın.",
     "translator": "Erhan Aktaş",
     "sourceUrl": "https://acikkuran.com/duha-suresi/5-ayet-meali"
+  },
+  {
+    "surahId": 93,
+    "surahName": "Duha",
+    "verseNumber": 11,
+    "arabic": "وَاَمَّا بِنِعْمَةِ رَبِّكَ فَحَدِّثْ",
+    "translation": "Ve Rabb'inin nimetini her fırsatta hadis et.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/duha-suresi/11-ayet-meali"
   },
   {
     "surahId": 94,
@@ -369,6 +1386,15 @@
     "sourceUrl": "https://acikkuran.com/insirah-suresi/5-ayet-meali"
   },
   {
+    "surahId": 94,
+    "surahName": "İnşirah",
+    "verseNumber": 6,
+    "arabic": "اِنَّ مَعَ الْعُسْرِ يُسْراًۜ",
+    "translation": "Elbette zorlukla beraber bir kolaylık vardır.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/insirah-suresi/6-ayet-meali"
+  },
+  {
     "surahId": 95,
     "surahName": "Tin",
     "verseNumber": 4,
@@ -376,6 +1402,15 @@
     "translation": "Ant olsun ki insanı en iyi biçimde yarattık.",
     "translator": "Erhan Aktaş",
     "sourceUrl": "https://acikkuran.com/tin-suresi/4-ayet-meali"
+  },
+  {
+    "surahId": 95,
+    "surahName": "Tin",
+    "verseNumber": 6,
+    "arabic": "اِلَّا الَّذ۪ينَ اٰمَنُوا وَعَمِلُوا الصَّالِحَاتِ فَلَهُمْ اَجْرٌ غَيْرُ مَمْنُونٍۜ",
+    "translation": "Ancak îmân eden ve sâlihâtı yapanlar hariç. Onlar için minnet altında bırakmayan bir ödül vardır.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/tin-suresi/6-ayet-meali"
   },
   {
     "surahId": 96,
@@ -387,6 +1422,15 @@
     "sourceUrl": "https://acikkuran.com/alak-suresi/1-ayet-meali"
   },
   {
+    "surahId": 96,
+    "surahName": "Alak",
+    "verseNumber": 5,
+    "arabic": "عَلَّمَ الْاِنْسَانَ مَا لَمْ يَعْلَمْۜ",
+    "translation": "İnsâna bilmediğini öğretti.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/alak-suresi/5-ayet-meali"
+  },
+  {
     "surahId": 97,
     "surahName": "Kadir",
     "verseNumber": 3,
@@ -394,6 +1438,24 @@
     "translation": "Kad'r gecesi bin aydan daha hayırlıdır.",
     "translator": "Erhan Aktaş",
     "sourceUrl": "https://acikkuran.com/kadir-suresi/3-ayet-meali"
+  },
+  {
+    "surahId": 97,
+    "surahName": "Kadir",
+    "verseNumber": 5,
+    "arabic": "سَلَامٌ۠ۛ هِيَ حَتّٰى مَطْلَعِ الْفَجْرِ",
+    "translation": "O, fecrin ağarmasına kadar selâmdır.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/kadir-suresi/5-ayet-meali"
+  },
+  {
+    "surahId": 98,
+    "surahName": "Beyyine",
+    "verseNumber": 7,
+    "arabic": "اِنَّ الَّذ۪ينَ اٰمَنُوا وَعَمِلُوا الصَّالِحَاتِۙ اُو۬لٰٓئِكَ هُمْ خَيْرُ الْبَرِيَّةِۜ",
+    "translation": "Îmân eden ve sâlihâtı yapan kimseler; işte onlar yaratılanların hayırlı olanlarıdır.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/beyyine-suresi/7-ayet-meali"
   },
   {
     "surahId": 99,
@@ -405,6 +1467,24 @@
     "sourceUrl": "https://acikkuran.com/zilzal-suresi/7-ayet-meali"
   },
   {
+    "surahId": 99,
+    "surahName": "Zilzal",
+    "verseNumber": 8,
+    "arabic": "وَمَنْ يَعْمَلْ مِثْقَالَ ذَرَّةٍ شَراًّ يَرَهُ",
+    "translation": "Ve kim zerre ağırlığınca kötülük yapmışsa onu görür.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/zilzal-suresi/8-ayet-meali"
+  },
+  {
+    "surahId": 102,
+    "surahName": "Tekasür",
+    "verseNumber": 8,
+    "arabic": "ثُمَّ لَتُسْـَٔلُنَّ يَوْمَئِذٍ عَنِ النَّع۪يمِ",
+    "translation": "Sonra O Gün kesinlikle nimetten sorulacaksınız.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/tekasur-suresi/8-ayet-meali"
+  },
+  {
     "surahId": 103,
     "surahName": "Asr",
     "verseNumber": 3,
@@ -414,6 +1494,24 @@
     "sourceUrl": "https://acikkuran.com/asr-suresi/3-ayet-meali"
   },
   {
+    "surahId": 106,
+    "surahName": "Kureyş",
+    "verseNumber": 4,
+    "arabic": "اَلَّذ۪ٓي اَطْعَمَهُمْ مِنْ جُوعٍ وَاٰمَنَهُمْ مِنْ خَوْفٍ",
+    "translation": "Onları yedirip açlıktan korudu ve onları korkudan güvene kavuşturdu.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/kureys-suresi/4-ayet-meali"
+  },
+  {
+    "surahId": 108,
+    "surahName": "Kevser",
+    "verseNumber": 1,
+    "arabic": "اِنَّٓا اَعْطَيْنَاكَ الْـكَوْثَرَۜ",
+    "translation": "Kuşkusuz Biz sana kevseri verdik.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/kevser-suresi/1-ayet-meali"
+  },
+  {
     "surahId": 108,
     "surahName": "Kevser",
     "verseNumber": 2,
@@ -421,6 +1519,24 @@
     "translation": "O halde Rabb'in için salât et ve zorlukları göğüsle.",
     "translator": "Erhan Aktaş",
     "sourceUrl": "https://acikkuran.com/kevser-suresi/2-ayet-meali"
+  },
+  {
+    "surahId": 109,
+    "surahName": "Kafirun",
+    "verseNumber": 6,
+    "arabic": "لَـكُمْ د۪ينُكُمْ وَلِيَ د۪ينِ",
+    "translation": "\"Sizin dininiz size, benim dinim de bana.\"",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/kafirun-suresi/6-ayet-meali"
+  },
+  {
+    "surahId": 110,
+    "surahName": "Nasr",
+    "verseNumber": 3,
+    "arabic": "فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُۜ  اِنَّهُ  كَانَ تَوَّاباً",
+    "translation": "O zaman, Rabbini hamd ile tesbîh et. Ve Ondan mağfiret dile. Kuşkusuz O, tevbeleri kabul edendir.",
+    "translator": "Erhan Aktaş",
+    "sourceUrl": "https://acikkuran.com/nasr-suresi/3-ayet-meali"
   },
   {
     "surahId": 112,

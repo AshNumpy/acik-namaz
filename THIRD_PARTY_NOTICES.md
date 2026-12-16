@@ -23,9 +23,9 @@ Bağlayıcı kaynak Diyanet İşleri Başkanlığı'nın resmî takvimdir. Bu pr
 - **Kaynak:** Açık Kuran — <https://acikkuran.com>
 - **Meal (mütercim):** Erhan Aktaş — *Kerim Kur'an*
 - **Lisans:** Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0) — <https://creativecommons.org/licenses/by-nc-sa/4.0/>
-- **Derleme:** `app/src/main/assets/verses.json` dosyasındaki 50 ayet, geliştirme sırasında Açık Kuran'ın anahtarsız halka açık Markdown ayet sayfalarından (`https://acikkuran.com/<sure>-suresi/<ayet>-ayet-meali.md`) derlenmiştir. Her kayıtta sure, ayet numarası, Arapça metin, Erhan Aktaş meali, mütercim adı ve kaynak URL bulunur.
+- **Derleme:** `app/src/main/assets/verses.json` dosyasındaki 174 ayet, geliştirme sırasında Açık Kuran'ın anahtarsız halka açık Markdown ayet sayfalarından (`https://acikkuran.com/<sure>-suresi/<ayet>-ayet-meali.md`) derlenmiştir. Her kayıtta sure, ayet numarası, Arapça metin, Erhan Aktaş meali, mütercim adı ve kaynak URL bulunur.
 - **Atıf:** Uygulamadaki ayet kartında ve Hakkında ekranında "Meal: Erhan Aktaş • Kaynak: Açık Kuran (acikkuran.com)" olarak gösterilir. Lisans bağlantısı: <https://creativecommons.org/licenses/by-nc-sa/4.0/>.
-- **Yapılan değişiklik:** Sayfalardaki dipnotlar ve `[n]` dipnot işaretleri çıkarılmış, çok satırlı metinler tek paragrafta birleştirilmiş ve 50 ayetlik bir seçki oluşturulmuştur.
+- **Yapılan değişiklik:** Sayfalardaki dipnotlar ve `[n]` dipnot işaretleri çıkarılmış, çok satırlı metinler tek paragrafta birleştirilmiş ve 174 ayetlik bir seçki oluşturulmuştur.
 - **Lisans kapsamı:** `app/src/main/assets/verses.json` içindeki Arapça metinler ve Erhan Aktaş mealleri bu CC BY-NC-SA 4.0 lisansına tabidir; depodaki MIT lisansı bu içeriği kapsamaz. Paylaşımda atıf korunmalı, ticari olmayan amaçla kullanılmalı ve türev/uyarlamalar aynı lisansla (CC BY-NC-SA 4.0) paylaşılmalıdır. Ticari kullanım için Erhan Aktaş / Açık Kuran'dan ayrıca izin gerekir.
 - **Not:** İçerik uygulamaya gömülüdür; çalışma zamanında Açık Kuran API'si çağrılmaz ve API anahtarı/hesabı kullanılmaz. Bu proje Açık Kuran veya Erhan Aktaş ile resmî olarak bağlantılı/onaylı değildir.
 

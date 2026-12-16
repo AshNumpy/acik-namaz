@@ -19,9 +19,9 @@ class VerseTest {
     }
 
     @Test
-    fun `bundled asset has at least thirty valid attributed verses`() {
+    fun `bundled asset has valid attributed verses`() {
         assertTrue("En az 30 ayet beklenir, gelen ${verses.size}", verses.size >= 30)
-        assertTrue(verses.size <= 60)
+        assertTrue("En fazla 500 ayet beklenir, gelen ${verses.size}", verses.size <= 500)
         verses.forEach { verse ->
             assertTrue(verse.surahId > 0)
             assertTrue(verse.surahName.isNotBlank())

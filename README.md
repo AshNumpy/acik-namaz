@@ -10,7 +10,7 @@ Kotlin · Jetpack Compose · Material 3 · Room · DataStore · OkHttp
 - **Bildirimler:** 6 vakit için ayrı aç/kapat; vakit girdiğinde / X dakika önce / ikisi birden; sistem sesleri veya Sessiz, önizleme ve titreşim; test bildirimi; boot sonrası alarmları yeniden kurma; bildirim/kesin alarm/pil optimizasyonu izin kartları.
 - **Kıble:** Konum izni akışı, sabit Kaaba rozetli pusula kadranı, canlı "X° sağa/sola dön" talimatı, hizalanınca titreşim ve turuncu vurgu, kalibrasyon ipucu.
 - **Takvim:** Aylık ızgara ve günlük 5 turuncu nokta; geçmiş/şimdiki günler için gün detayı; altında 7 günlük haftalık vakitler tablosu.
-- **Günün Ayeti:** Gömülü 50 ayet; Türkçe meal, sure/ayet referansı, "Başka ayet" ve günlük deterministik seçim.
+- **Günün Ayeti:** Gömülü 174 ayet; Türkçe meal, sure/ayet referansı, "Başka ayet" ve günlük deterministik seçim.
 - **Ayarlar:** Konum seçimi, tema (Sistem/Açık/Koyu), bildirim ayarları, JSON dışa/içe aktarma, kısa Hakkında ekranı.
 - **Çevrimdışı destek:** Aylık vakit cache'i; internet yokken son kaydedilen vakitler gösterilir.
 
