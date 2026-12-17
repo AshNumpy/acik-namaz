@@ -6,6 +6,8 @@ import com.aciknamaz.app.AppContainer
 import com.aciknamaz.app.domain.NotificationConfig
 import com.aciknamaz.app.domain.TimeKey
 import com.aciknamaz.app.domain.defaultNotifications
+import com.aciknamaz.app.util.CustomSoundStore
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.SharingStarted
@@ -13,6 +15,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class NotificationDetailViewModel(
     private val container: AppContainer,
@@ -27,9 +30,22 @@ class NotificationDetailViewModel(
 
     fun update(transform: (NotificationConfig) -> NotificationConfig) {
         viewModelScope.launch {
+            var replacedSound: String? = null
             container.settingsRepository.update { settings ->
                 val current = settings.notifications[timeKey] ?: fallback
-                settings.copy(notifications = settings.notifications + (timeKey to transform(current)))
+                val next = transform(current)
+                if (current.soundUri != null && current.soundUri != next.soundUri) {
+                    replacedSound = current.soundUri
+                }
+                settings.copy(notifications = settings.notifications + (timeKey to next))
+            }
+            replacedSound?.let { old ->
+                val stillUsed = container.settingsRepository.current().notifications.values.any { it.soundUri == old }
+                if (!stillUsed) {
+                    withContext(Dispatchers.IO) {
+                        CustomSoundStore.deleteIfOwned(container.appContext, old)
+                    }
+                }
             }
             rescheduleJob?.cancel()
             rescheduleJob = viewModelScope.launch {
@@ -37,5 +53,9 @@ class NotificationDetailViewModel(
                 runCatching { container.alarmScheduler.rescheduleAll() }
             }
         }
+    }
+
+    fun setCustomSound(uri: String, name: String) {
+        update { it.copy(soundUri = uri, soundName = name) }
     }
 }

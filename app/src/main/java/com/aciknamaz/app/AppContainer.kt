@@ -14,6 +14,7 @@ import com.aciknamaz.app.data.repository.VerseRepository
 import com.aciknamaz.app.notifications.AlarmScheduler
 import com.aciknamaz.app.notifications.NotificationChannelManager
 import com.aciknamaz.app.qibla.LocationProvider
+import com.aciknamaz.app.update.UpdateRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -34,6 +35,7 @@ class AppContainer(context: Context) {
     val prayerRecordRepository = PrayerRecordRepository(database.prayerRecordDao())
     val verseRepository = VerseRepository(appContext)
     val locationProvider = LocationProvider(appContext)
+    val updateRepository = UpdateRepository(appContext)
     val channelManager = NotificationChannelManager(appContext)
     val alarmScheduler = AlarmScheduler(
         context = appContext,

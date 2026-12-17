@@ -10,7 +10,10 @@ import com.aciknamaz.app.data.export.BackupJson
 import com.aciknamaz.app.domain.AppSettings
 import com.aciknamaz.app.domain.TR_ZONE
 import com.aciknamaz.app.domain.ThemeMode
+import com.aciknamaz.app.update.ApkInstaller
+import com.aciknamaz.app.update.AvailableUpdate
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -22,7 +25,15 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.io.File
 import java.time.OffsetDateTime
+
+sealed interface UpdateUiState {
+    data object Idle : UpdateUiState
+    data object Checking : UpdateUiState
+    data class Available(val update: AvailableUpdate) : UpdateUiState
+    data class Downloading(val update: AvailableUpdate, val progress: Float) : UpdateUiState
+}
 
 class SettingsViewModel(private val container: AppContainer) : ViewModel() {
     val settings: StateFlow<AppSettings> = container.settingsRepository.settings
@@ -33,6 +44,10 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
 
     private val _messages = MutableSharedFlow<String>(extraBufferCapacity = 4)
     val messages: SharedFlow<String> = _messages.asSharedFlow()
+
+    private val _updateState = MutableStateFlow<UpdateUiState>(UpdateUiState.Idle)
+    val updateState: StateFlow<UpdateUiState> = _updateState.asStateFlow()
+    private var downloadJob: Job? = null
 
     fun setTheme(mode: ThemeMode) {
         viewModelScope.launch {
@@ -85,5 +100,80 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
 
     fun cancelImport() {
         _pendingImport.value = null
+    }
+
+    fun checkForUpdate() {
+        val state = _updateState.value
+        if (state is UpdateUiState.Checking || state is UpdateUiState.Downloading) return
+        _updateState.value = UpdateUiState.Checking
+        viewModelScope.launch {
+            val result = container.updateRepository.checkForUpdate()
+            result.fold(
+                onSuccess = { update ->
+                    if (update == null) {
+                        _updateState.value = UpdateUiState.Idle
+                        _messages.emit("Uygulama güncel (v${BuildConfig.VERSION_NAME})")
+                    } else {
+                        _updateState.value = UpdateUiState.Available(update)
+                    }
+                },
+                onFailure = { error ->
+                    _updateState.value = UpdateUiState.Idle
+                    _messages.emit("Güncelleme kontrol edilemedi: ${error.message ?: "bilinmeyen hata"}")
+                },
+            )
+        }
+    }
+
+    fun dismissUpdate() {
+        if (_updateState.value is UpdateUiState.Available) {
+            _updateState.value = UpdateUiState.Idle
+        }
+    }
+
+    fun startUpdateDownload() {
+        val state = _updateState.value as? UpdateUiState.Available ?: return
+        val update = state.update
+        _updateState.value = UpdateUiState.Downloading(update, 0f)
+        downloadJob = viewModelScope.launch {
+            val result = container.updateRepository.downloadApk(update) { progress ->
+                val current = _updateState.value
+                if (current is UpdateUiState.Downloading) {
+                    _updateState.value = current.copy(progress = progress)
+                }
+            }
+            result.fold(
+                onSuccess = { file ->
+                    val error = container.updateRepository.verifyUpdateApk(file)
+                    if (error != null) {
+                        file.delete()
+                        _updateState.value = UpdateUiState.Idle
+                        _messages.emit("Güncelleme doğrulanamadı: $error")
+                    } else {
+                        installApk(file)
+                    }
+                },
+                onFailure = { error ->
+                    _updateState.value = UpdateUiState.Idle
+                    _messages.emit("Güncelleme indirilemedi: ${error.message ?: "bilinmeyen hata"}")
+                },
+            )
+        }
+    }
+
+    fun cancelUpdate() {
+        downloadJob?.cancel()
+        downloadJob = null
+        _updateState.value = UpdateUiState.Idle
+    }
+
+    private suspend fun installApk(file: File) {
+        val result = withContext(Dispatchers.IO) {
+            runCatching { ApkInstaller.install(container.appContext, file) }
+        }
+        _updateState.value = UpdateUiState.Idle
+        result.onFailure { error ->
+            _messages.emit("Kurulum başlatılamadı: ${error.message ?: "bilinmeyen hata"}")
+        }
     }
 }

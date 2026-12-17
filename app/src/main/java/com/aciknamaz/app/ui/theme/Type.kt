@@ -16,6 +16,13 @@ val NamazTypography = Typography(
         lineHeight = 42.sp,
         fontFeatureSettings = "tnum",
     ),
+    displayMedium = TextStyle(
+        fontFamily = FontFamily.SansSerif,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 52.sp,
+        lineHeight = 60.sp,
+        fontFeatureSettings = "tnum",
+    ),
     headlineMedium = TextStyle(
         fontFamily = FontFamily.SansSerif,
         fontWeight = FontWeight.SemiBold,

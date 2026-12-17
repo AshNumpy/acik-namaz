@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Alarm
 import androidx.compose.material.icons.outlined.BatteryAlert
 import androidx.compose.material.icons.outlined.ChevronRight
 import androidx.compose.material.icons.outlined.Info
@@ -34,9 +35,11 @@ import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.SegmentedButton
@@ -62,6 +65,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.aciknamaz.app.BuildConfig
+import com.aciknamaz.app.domain.AlertStyle
 import com.aciknamaz.app.domain.NotificationConfig
 import com.aciknamaz.app.domain.ThemeMode
 import com.aciknamaz.app.domain.TimeKey
@@ -74,11 +78,15 @@ import com.aciknamaz.app.ui.containerViewModel
 import com.aciknamaz.app.ui.permissions.openAppNotificationSettings
 import com.aciknamaz.app.ui.permissions.openBatteryOptimizationSettings
 import com.aciknamaz.app.ui.permissions.openExactAlarmSettings
+import com.aciknamaz.app.ui.permissions.openFullScreenIntentSettings
 import com.aciknamaz.app.ui.permissions.rememberNotificationPermissionHandle
 import com.aciknamaz.app.ui.theme.NamazTheme
 import com.aciknamaz.app.ui.theme.Radius
 import com.aciknamaz.app.ui.theme.Sizes
 import com.aciknamaz.app.ui.theme.Spacing
+import com.aciknamaz.app.update.ApkInstaller
+import com.aciknamaz.app.update.UpdateEvents
+import com.aciknamaz.app.update.formatSize
 import com.aciknamaz.app.util.soundLabel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -94,6 +102,7 @@ fun SettingsScreen(
     val viewModel = containerViewModel { SettingsViewModel(it) }
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     val pendingImport by viewModel.pendingImport.collectAsStateWithLifecycle()
+    val updateState by viewModel.updateState.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
@@ -134,9 +143,32 @@ fun SettingsScreen(
     ) { uri ->
         if (uri != null) viewModel.importFromUri(uri)
     }
+    var pendingUpdateAfterPermission by remember { mutableStateOf(false) }
+    val installPermissionLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.StartActivityForResult(),
+    ) {
+        if (pendingUpdateAfterPermission) {
+            pendingUpdateAfterPermission = false
+            if (ApkInstaller.canInstall(context)) {
+                viewModel.startUpdateDownload()
+            } else {
+                scope.launch {
+                    snackbarHostState.currentSnackbarData?.dismiss()
+                    snackbarHostState.showSnackbar("Güncelleme için bilinmeyen uygulamalardan yükleme izni gerekli")
+                }
+            }
+        }
+    }
 
     LaunchedEffect(Unit) {
         viewModel.messages.collect { message ->
+            snackbarHostState.currentSnackbarData?.dismiss()
+            snackbarHostState.showSnackbar(message)
+        }
+    }
+
+    LaunchedEffect(Unit) {
+        UpdateEvents.messages.collect { message ->
             snackbarHostState.currentSnackbarData?.dismiss()
             snackbarHostState.showSnackbar(message)
         }
@@ -221,7 +253,10 @@ fun SettingsScreen(
             item(key = "reliability") {
                 Column(verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
                     SectionLabel("Bildirim güvenilirliği")
-                    if (snapshot.allGood) {
+                    val alarmNeedsFullScreen = settings.notifications.values.any {
+                        it.enabled && it.alertStyle == AlertStyle.ALARM
+                    } && !snapshot.fullScreenAllowed
+                    if (snapshot.allGood && !alarmNeedsFullScreen) {
                         InfoBanner(
                             text = "Bildirim izinleri tamam.",
                             icon = Icons.Outlined.NotificationsActive,
@@ -259,6 +294,15 @@ fun SettingsScreen(
                                 description = "Bildirimlerin gecikmemesi için pil optimizasyonundan muaf tut.",
                                 actionLabel = "Ayarlar",
                                 onAction = { openBatteryOptimizationSettings(context) },
+                            )
+                        }
+                        if (alarmNeedsFullScreen) {
+                            PermissionStatusCard(
+                                icon = Icons.Outlined.Alarm,
+                                title = "Tam ekran alarm izni gerekli",
+                                description = "Alarm seçili vakitlerde ekranın açılması için izin ver.",
+                                actionLabel = "Aç",
+                                onAction = { openFullScreenIntentSettings(context) },
                             )
                         }
                     }
@@ -352,6 +396,27 @@ fun SettingsScreen(
                             }
                         }
                         Spacer(Modifier.height(Spacing.md))
+                        OutlinedButton(
+                            onClick = viewModel::checkForUpdate,
+                            enabled = updateState !is UpdateUiState.Checking &&
+                                updateState !is UpdateUiState.Downloading,
+                            modifier = Modifier.fillMaxWidth().heightIn(min = Sizes.touch),
+                            shape = Radius.inner,
+                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+                        ) {
+                            if (updateState is UpdateUiState.Checking) {
+                                CircularProgressIndicator(
+                                    modifier = Modifier.size(16.dp),
+                                    strokeWidth = 2.dp,
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                )
+                                Spacer(Modifier.width(Spacing.sm))
+                                Text("Kontrol ediliyor…", style = MaterialTheme.typography.labelLarge)
+                            } else {
+                                Text("Güncelleme kontrol et", style = MaterialTheme.typography.labelLarge)
+                            }
+                        }
+                        Spacer(Modifier.height(Spacing.md))
                         Text(
                             "Veriler yalnızca bu cihazda; hesap, reklam, takip yok.",
                             style = MaterialTheme.typography.bodyMedium,
@@ -410,6 +475,69 @@ fun SettingsScreen(
             },
             containerColor = MaterialTheme.colorScheme.surface,
         )
+    }
+
+    when (val state = updateState) {
+        is UpdateUiState.Available -> {
+            AlertDialog(
+                onDismissRequest = viewModel::dismissUpdate,
+                title = { Text("Güncelleme mevcut", style = MaterialTheme.typography.titleLarge) },
+                text = {
+                    val size = formatSize(state.update.sizeBytes)
+                    Text(
+                        buildString {
+                            append("Açık Namaz v${state.update.versionName} yayınlandı")
+                            if (size.isNotEmpty()) append(" ($size)")
+                            append(". Güncelleme mevcut verilerini silmez.")
+                        },
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                },
+                confirmButton = {
+                    TextButton(
+                        onClick = {
+                            if (ApkInstaller.canInstall(context)) {
+                                viewModel.startUpdateDownload()
+                            } else {
+                                pendingUpdateAfterPermission = true
+                                installPermissionLauncher.launch(ApkInstaller.permissionSettingsIntent(context))
+                            }
+                        },
+                    ) {
+                        Text("Güncelle")
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = viewModel::dismissUpdate) { Text("Vazgeç") }
+                },
+                containerColor = MaterialTheme.colorScheme.surface,
+            )
+        }
+        is UpdateUiState.Downloading -> {
+            AlertDialog(
+                onDismissRequest = viewModel::cancelUpdate,
+                title = { Text("Güncelleme indiriliyor", style = MaterialTheme.typography.titleLarge) },
+                text = {
+                    Column {
+                        Text(
+                            "Açık Namaz v${state.update.versionName} indiriliyor (%${(state.progress * 100).toInt()})",
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
+                        Spacer(Modifier.height(Spacing.md))
+                        LinearProgressIndicator(
+                            progress = { state.progress },
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                    }
+                },
+                confirmButton = {},
+                dismissButton = {
+                    TextButton(onClick = viewModel::cancelUpdate) { Text("İptal") }
+                },
+                containerColor = MaterialTheme.colorScheme.surface,
+            )
+        }
+        else -> Unit
     }
 }
 
@@ -502,7 +630,12 @@ private fun notificationSummary(context: Context, config: NotificationConfig): S
         if (config.beforeEnabled) add("${config.beforeMinutes} dk önce")
     }
     val timingText = if (timings.isEmpty()) "Zamanlama yok" else timings.joinToString(" + ")
-    val sound = soundLabel(context, config.soundUri)
+    val sound = if (config.soundUri == null && config.alertStyle == AlertStyle.ALARM) {
+        "Sistem alarm sesi"
+    } else {
+        soundLabel(context, config.soundUri, config.soundName)
+    }
     val vibration = if (config.vibration) "Titreşim" else "Titreşimsiz"
-    return "$timingText • $sound • $vibration"
+    val style = if (config.alertStyle == AlertStyle.ALARM) "Alarm" else "Bildirim"
+    return "$style • $timingText • $sound • $vibration"
 }

@@ -7,7 +7,7 @@ Kotlin · Jetpack Compose · Material 3 · Room · DataStore · OkHttp
 ## Özellikler
 
 - **Ana Sayfa:** Sıradaki vakit ve canlı geri sayım; 5 namaz için yatay dairesel "kıldım" seçicileri, günlük sayaç ve geri al Snackbar'ı.
-- **Bildirimler:** 6 vakit için ayrı aç/kapat; vakit girdiğinde / X dakika önce / ikisi birden; sistem sesleri veya Sessiz, önizleme ve titreşim; test bildirimi; boot sonrası alarmları yeniden kurma; bildirim/kesin alarm/pil optimizasyonu izin kartları.
+- **Bildirimler:** 6 vakit için ayrı aç/kapat; vakit girdiğinde / X dakika önce / ikisi birden; sistem sesleri, cihazdan özel ses dosyası (dosya seçici, en fazla 10 MB) veya Sessiz, önizleme ve titreşim; her vakit için **Bildirim** ya da tam ekran **Alarm** modu (ekranı açar, kilit ekranında gösterir, alarm sesi ve titreşimle kesilene kadar çalar); test bildirimi/alarmı; boot sonrası alarmları yeniden kurma; bildirim/kesin alarm/tam ekran alarm/pil optimizasyonu izin kartları.
 - **Kıble:** Konum izni akışı, sabit Kaaba rozetli pusula kadranı, canlı "X° sağa/sola dön" talimatı, hizalanınca titreşim ve turuncu vurgu, kalibrasyon ipucu.
 - **Takvim:** Aylık ızgara ve günlük 5 turuncu nokta; geçmiş/şimdiki günler için gün detayı; altında 7 günlük haftalık vakitler tablosu.
 - **Günün Ayeti:** Gömülü 174 ayet; Türkçe meal, sure/ayet referansı, "Başka ayet" ve günlük deterministik seçim.
@@ -34,13 +34,19 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 APK çıktıları: `app/build/outputs/apk/release/app-release.apk` ve `app/build/outputs/apk/debug/app-debug.apk`
 
+## Güncelleme
+
+Uygulama içi güncelleme, Ayarlar > Hakkında > **Güncelleme kontrol et** ile başlatılır: GitHub'daki en son release (`tag_name` = `vX.Y.Z`, asset = `acik-namaz.apk`) kontrol edilir; yeni sürüm varsa APK indirilip SHA-256 doğrulanır ve sistem kurulum ekranı açılır. İlk güncellemede Android'in "Bilinmeyen uygulamalardan yükleme" izni bir kez verilmelidir. Aynı paket adı ve imza anahtarıyla kurulduğu için veriler korunur.
+
+Release kuralları: her sürümde `versionCode` artırılmalı, APK aynı keystore ile imzalanmalı ve asset adı `acik-namaz.apk` olmalıdır. Aksi halde uygulama içi güncelleme kurulamaz.
+
 ## Kullanım
 
 1. İlk açılışta il/ilçe seçin ve isterseniz bildirim izni verin.
 2. Ana sayfada dairelere dokunarak kıldığınız namazları işaretleyin; yeşil/turuncu onay ve geri alma Snackbar'ı görünür.
 3. Takvim sekmesinde günlere dokunarak geçmiş kayıtları düzenleyin; alt kartta önümüzdeki 7 günün vakitlerini görün.
 4. Kıble sekmesinde telefonu düz tutup oku Kaaba işaretine getirin; ekrandaki açı yönlendirmesini takip edin.
-5. Ayarlar'dan bildirimleri vakit bazında özelleştirin, temayı değiştirin, yedek alın veya geri yükleyin.
+5. Ayarlar'dan bildirimleri vakit bazında özelleştirin (ör. Sabah için Alarm, diğerleri için Bildirim), ses olarak sistem sesi/cihazdan dosya/sessiz seçin, temayı değiştirin, yedek alın veya geri yükleyin.
 
 ## Kaynaklar
 

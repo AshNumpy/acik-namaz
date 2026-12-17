@@ -1,6 +1,7 @@
 package com.aciknamaz.app
 
 import com.aciknamaz.app.data.export.BackupJson
+import com.aciknamaz.app.domain.AlertStyle
 import com.aciknamaz.app.domain.AppSettings
 import com.aciknamaz.app.domain.LocationSelection
 import com.aciknamaz.app.domain.Prayer
@@ -86,6 +87,27 @@ class BackupJsonTest {
         assertTrue(BackupJson.decode(badPrayer).isFailure)
         val badDate = encoded.replace("\"date\": \"2026-12-16\"", "\"date\": \"2026-13-99\"")
         assertTrue(BackupJson.decode(badDate).isFailure)
+    }
+
+    @Test
+    fun `alarm style and custom sound name roundtrip and old backups default to notification`() {
+        val custom = defaultNotifications().let { map ->
+            map + (TimeKey.IMSAK to map.getValue(TimeKey.IMSAK).copy(
+                alertStyle = AlertStyle.ALARM,
+                soundUri = "content://media/external/audio/media/42",
+                soundName = "Sabah sesi",
+            ))
+        }
+        val encoded = BackupJson.encode(settings.copy(notifications = custom), records, "1.0.4")
+        val decoded = BackupJson.decode(encoded).getOrThrow()
+        val sabah = decoded.settings.notifications.getValue(TimeKey.IMSAK)
+        assertEquals(AlertStyle.ALARM, sabah.alertStyle)
+        assertEquals("content://media/external/audio/media/42", sabah.soundUri)
+        assertEquals("Sabah sesi", sabah.soundName)
+
+        val legacy = encoded.replace(Regex(",\\s*\"alertStyle\": \"NOTIFICATION\""), "")
+        val legacyDecoded = BackupJson.decode(legacy).getOrThrow()
+        assertEquals(AlertStyle.NOTIFICATION, legacyDecoded.settings.notifications.getValue(TimeKey.OGLE).alertStyle)
     }
 
     @Test

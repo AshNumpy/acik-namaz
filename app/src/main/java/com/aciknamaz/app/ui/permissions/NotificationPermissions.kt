@@ -26,6 +26,7 @@ data class NotificationPermissionSnapshot(
     val notificationsAllowed: Boolean,
     val exactAlarmAllowed: Boolean,
     val batteryUnrestricted: Boolean,
+    val fullScreenAllowed: Boolean,
 ) {
     val allGood: Boolean get() = notificationsAllowed && exactAlarmAllowed && batteryUnrestricted
     val anyMissing: Boolean get() = !allGood
@@ -44,7 +45,9 @@ fun readNotificationPermissionSnapshot(context: Context): NotificationPermission
     val exactAlarmAllowed = Build.VERSION.SDK_INT < Build.VERSION_CODES.S || alarmManager.canScheduleExactAlarms()
     val powerManager = context.getSystemService(PowerManager::class.java)
     val batteryUnrestricted = powerManager.isIgnoringBatteryOptimizations(context.packageName)
-    return NotificationPermissionSnapshot(notificationsAllowed, exactAlarmAllowed, batteryUnrestricted)
+    val fullScreenAllowed = Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE ||
+        context.getSystemService(android.app.NotificationManager::class.java)?.canUseFullScreenIntent() != false
+    return NotificationPermissionSnapshot(notificationsAllowed, exactAlarmAllowed, batteryUnrestricted, fullScreenAllowed)
 }
 
 @Composable
@@ -68,6 +71,14 @@ fun openAppNotificationSettings(context: Context) {
         .putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
     runCatching { context.startActivity(intent) }
+}
+
+fun openFullScreenIntentSettings(context: Context) {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE) return
+    val intent = Intent(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT)
+        .setData(Uri.parse("package:${context.packageName}"))
+        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    runCatching { context.startActivity(intent) }.onFailure { openAppNotificationSettings(context) }
 }
 
 fun openExactAlarmSettings(context: Context) {

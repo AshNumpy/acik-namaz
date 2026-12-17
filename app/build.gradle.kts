@@ -23,8 +23,8 @@ android {
         applicationId = "com.aciknamaz.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 4
-        versionName = "1.0.3"
+        versionCode = 5
+        versionName = "1.0.4"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -40,6 +40,13 @@ android {
     }
 
     buildTypes {
+        debug {
+            // Yerel release keystore varsa debug APK'yı da aynı anahtarla imzala;
+            // böylece telefonda kurulu release sürümünün verileri korunarak test edilir.
+            if (keystorePropertiesFile.exists()) {
+                signingConfig = signingConfigs.getByName("release")
+            }
+        }
         release {
             isMinifyEnabled = false
             if (keystorePropertiesFile.exists()) {

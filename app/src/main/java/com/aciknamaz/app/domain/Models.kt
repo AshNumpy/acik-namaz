@@ -75,6 +75,9 @@ data class StateItem(val id: String, val name: String)
 data class DistrictItem(val id: String, val name: String)
 
 @Serializable
+enum class AlertStyle { NOTIFICATION, ALARM }
+
+@Serializable
 data class NotificationConfig(
     val timeKey: TimeKey,
     val enabled: Boolean,
@@ -83,6 +86,8 @@ data class NotificationConfig(
     val beforeMinutes: Int,
     val soundUri: String? = null,
     val vibration: Boolean,
+    val alertStyle: AlertStyle = AlertStyle.NOTIFICATION,
+    val soundName: String? = null,
 )
 
 @Serializable

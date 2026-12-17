@@ -57,7 +57,7 @@ class AlarmScheduler(
             val config = settings.notifications[event.timeKey] ?: return@forEach
             val channelId = channelManager.ensureChannel(config, event.variant)
             activeChannels += channelId
-            val intent = NotificationReceiver.intentFor(context, event, channelId)
+            val intent = NotificationReceiver.intentFor(context, event, channelId, config)
             val pendingIntent = PendingIntent.getBroadcast(
                 context,
                 event.requestCode,
