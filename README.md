@@ -18,12 +18,21 @@ Kotlin · Jetpack Compose · Material 3 · Room · DataStore · OkHttp
 
 Gereksinimler: JDK 17/21 ve Android SDK (platform 35). SDK yolu `local.properties` içinde `sdk.dir=...` olarak belirtilir; bu dosya repoya dahil edilmez.
 
+Hazır release APK: [GitHub Releases](https://github.com/AshNumpy/acik-namaz/releases) (`acik-namaz.apk`).
+
+Release derlemesi için imzalama bilgileri repoya dahil edilmeyen `keystore.properties` dosyasından okunur (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`). Dosya yoksa `assembleRelease` imzasız APK üretir.
+
 ```bash
+# Release (telefona kurulacak sürüm)
+./gradlew testDebugUnitTest assembleRelease
+adb install -r app/build/outputs/apk/release/app-release.apk
+
+# Geliştirme (debug)
 ./gradlew testDebugUnitTest assembleDebug
-adb devices && adb install -r app/build/outputs/apk/debug/app-debug.apk
+adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-APK çıktısı: `app/build/outputs/apk/debug/app-debug.apk`
+APK çıktıları: `app/build/outputs/apk/release/app-release.apk` ve `app/build/outputs/apk/debug/app-debug.apk`
 
 ## Kullanım
 
