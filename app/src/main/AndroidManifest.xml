@@ -50,6 +50,10 @@
             android:name=".notifications.NotificationReceiver"
             android:exported="false" />
 
+        <receiver
+            android:name=".notifications.NotificationActionReceiver"
+            android:exported="false" />
+
         <service
             android:name=".notifications.AlarmService"
             android:exported="false"

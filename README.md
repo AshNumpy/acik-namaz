@@ -7,7 +7,7 @@ Kotlin · Jetpack Compose · Material 3 · Room · DataStore · OkHttp
 ## Özellikler
 
 - **Ana Sayfa:** Sıradaki vakit ve canlı geri sayım; 5 namaz için yatay dairesel "kıldım" seçicileri, günlük sayaç ve geri al Snackbar'ı.
-- **Bildirimler:** 6 vakit için ayrı aç/kapat; vakit girdiğinde / X dakika önce / ikisi birden; sistem sesleri, cihazdan özel ses dosyası (dosya seçici, en fazla 10 MB) veya Sessiz, önizleme ve titreşim; her vakit için **Bildirim** ya da tam ekran **Alarm** modu (ekranı açar, kilit ekranında gösterir, alarm sesi ve titreşimle kesilene kadar çalar); test bildirimi/alarmı; boot sonrası alarmları yeniden kurma; bildirim/kesin alarm/tam ekran alarm/pil optimizasyonu izin kartları.
+- **Bildirimler:** 6 vakit için ayrı aç/kapat; vakit girdiğinde / X dakika önce / ikisi birden; bildirimi genişletince çıkan **Kıldım** butonuyla uygulamaya girmeden namazı işaretleme; sistem sesleri, cihazdan özel ses dosyası (dosya seçici, en fazla 10 MB) veya Sessiz, önizleme ve titreşim; her vakit için **Bildirim** ya da tam ekran **Alarm** modu (ekranı açar, kilit ekranında gösterir, alarm sesi ve titreşimle kesilene kadar çalar; bildirimde ve alarm ekranında **Kıldım** / **Kapat**); test bildirimi/alarmı; boot sonrası alarmları yeniden kurma; bildirim/kesin alarm/tam ekran alarm/pil optimizasyonu izin kartları.
 - **Kıble:** Konum izni akışı, sabit Kaaba rozetli pusula kadranı, canlı "X° sağa/sola dön" talimatı, hizalanınca titreşim ve turuncu vurgu, kalibrasyon ipucu.
 - **Takvim:** Aylık ızgara ve günlük 5 turuncu nokta; geçmiş/şimdiki günler için gün detayı; altında 7 günlük haftalık vakitler tablosu.
 - **Günün Ayeti:** Gömülü 174 ayet; Türkçe meal, sure/ayet referansı, "Başka ayet" ve günlük deterministik seçim.

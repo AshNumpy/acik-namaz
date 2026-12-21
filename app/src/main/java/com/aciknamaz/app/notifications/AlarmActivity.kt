@@ -10,6 +10,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -23,6 +24,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Alarm
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.LaunchedEffect
@@ -35,14 +37,21 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.core.app.NotificationManagerCompat
+import com.aciknamaz.app.App
 import com.aciknamaz.app.domain.NotificationConfig
 import com.aciknamaz.app.domain.TR_ZONE
+import com.aciknamaz.app.domain.TimeKey
+import com.aciknamaz.app.domain.prayer
 import com.aciknamaz.app.domain.formatTime
 import com.aciknamaz.app.ui.components.PrimaryActionButton
 import com.aciknamaz.app.ui.theme.AcikNamazTheme
 import com.aciknamaz.app.ui.theme.NamazTheme
+import com.aciknamaz.app.ui.theme.Radius
+import com.aciknamaz.app.ui.theme.Sizes
 import com.aciknamaz.app.ui.theme.Spacing
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import java.time.LocalDate
 import java.time.LocalTime
 
 class AlarmActivity : ComponentActivity() {
@@ -59,7 +68,11 @@ class AlarmActivity : ComponentActivity() {
         setContent {
             val spec = specState.value ?: return@setContent
             AcikNamazTheme(darkTheme = isSystemInDarkTheme()) {
-                AlarmScreen(spec = spec, onDismiss = ::dismissAlarm)
+                AlarmScreen(
+                    spec = spec,
+                    onDismiss = ::dismissAlarm,
+                    onMarkPrayed = ::markPrayedAndDismiss,
+                )
             }
         }
     }
@@ -85,6 +98,21 @@ class AlarmActivity : ComponentActivity() {
         }
     }
 
+    private fun markPrayedAndDismiss() {
+        val spec = specState.value
+        val prayer = spec?.timeKey?.prayer
+        if (prayer != null) {
+            val date = spec.date?.let { runCatching { LocalDate.parse(it) }.getOrNull() } ?: LocalDate.now(TR_ZONE)
+            val app = application as? App
+            if (app != null) {
+                app.container.applicationScope.launch {
+                    runCatching { app.container.prayerRecordRepository.setCompleted(date, prayer, true) }
+                }
+            }
+        }
+        dismissAlarm()
+    }
+
     private fun dismissAlarm() {
         stopService(Intent(this, AlarmService::class.java))
         val notificationId = specState.value?.notificationId
@@ -102,6 +130,9 @@ class AlarmActivity : ComponentActivity() {
             vibration = intent.getBooleanExtra(EXTRA_ALARM_VIBRATION, true),
             notificationId = intent.getIntExtra(EXTRA_ALARM_NOTIFICATION_ID, -1),
             channelId = intent.getStringExtra(EXTRA_ALARM_CHANNEL_ID),
+            timeKey = intent.getStringExtra(EXTRA_ALARM_TIME_KEY)
+                ?.let { runCatching { TimeKey.valueOf(it) }.getOrNull() },
+            date = intent.getStringExtra(EXTRA_ALARM_DATE),
         )
     }
 
@@ -129,13 +160,19 @@ class AlarmActivity : ComponentActivity() {
             vibration: Boolean,
             notificationId: Int,
             channelId: String?,
+            timeKey: TimeKey? = null,
+            date: String? = null,
         ): Intent = Intent(context, AlarmActivity::class.java)
             .setAction(ACTION_SHOW)
             .putExtra(EXTRA_ALARM_TITLE, title)
             .putExtra(EXTRA_ALARM_SOUND_URI, soundUri)
             .putExtra(EXTRA_ALARM_VIBRATION, vibration)
             .putExtra(EXTRA_ALARM_NOTIFICATION_ID, notificationId)
-            .apply { if (channelId != null) putExtra(EXTRA_ALARM_CHANNEL_ID, channelId) }
+            .apply {
+                if (channelId != null) putExtra(EXTRA_ALARM_CHANNEL_ID, channelId)
+                if (timeKey != null) putExtra(EXTRA_ALARM_TIME_KEY, timeKey.name)
+                if (date != null) putExtra(EXTRA_ALARM_DATE, date)
+            }
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
 
         fun previewIntent(context: Context, config: NotificationConfig, channelId: String): Intent = intentFor(
@@ -145,13 +182,16 @@ class AlarmActivity : ComponentActivity() {
             vibration = config.vibration,
             notificationId = NotificationTester.TEST_ALARM_NOTIFICATION_ID,
             channelId = channelId,
+            timeKey = config.timeKey,
+            date = LocalDate.now(TR_ZONE).toString(),
         )
     }
 }
 
 @androidx.compose.runtime.Composable
-private fun AlarmScreen(spec: AlarmSpec, onDismiss: () -> Unit) {
+private fun AlarmScreen(spec: AlarmSpec, onDismiss: () -> Unit, onMarkPrayed: () -> Unit) {
     BackHandler(enabled = true) { }
+    val canMark = spec.timeKey?.prayer != null
     var now by remember { mutableStateOf(LocalTime.now(TR_ZONE)) }
     LaunchedEffect(Unit) {
         while (true) {
@@ -195,17 +235,34 @@ private fun AlarmScreen(spec: AlarmSpec, onDismiss: () -> Unit) {
             )
             Spacer(Modifier.weight(1f))
             Text(
-                "Alarmı durdurmak için Kapat'a bas",
+                if (canMark) "Kıldıysan işaretle; alarm durur." else "Alarmı durdurmak için Kapat'a bas",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
             )
             Spacer(Modifier.height(Spacing.lg))
-            PrimaryActionButton(
-                text = "Kapat",
-                onClick = onDismiss,
-                modifier = Modifier.fillMaxWidth(),
-            )
+            if (canMark) {
+                PrimaryActionButton(
+                    text = "Kıldım",
+                    onClick = onMarkPrayed,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                Spacer(Modifier.height(Spacing.sm))
+                OutlinedButton(
+                    onClick = onDismiss,
+                    modifier = Modifier.fillMaxWidth().height(Sizes.touch),
+                    shape = Radius.inner,
+                    border = BorderStroke(Sizes.border, MaterialTheme.colorScheme.outline),
+                ) {
+                    Text("Kapat", style = MaterialTheme.typography.labelLarge)
+                }
+            } else {
+                PrimaryActionButton(
+                    text = "Kapat",
+                    onClick = onDismiss,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
             Spacer(Modifier.height(Spacing.sm))
         }
     }

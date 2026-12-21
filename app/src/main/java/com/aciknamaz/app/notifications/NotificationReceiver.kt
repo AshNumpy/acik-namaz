@@ -19,12 +19,17 @@ import com.aciknamaz.app.domain.NotificationEvent
 import com.aciknamaz.app.domain.NotificationPlanner
 import com.aciknamaz.app.domain.NotificationVariant
 import com.aciknamaz.app.domain.TimeKey
+import com.aciknamaz.app.domain.TR_ZONE
+import com.aciknamaz.app.domain.prayer
 import kotlinx.coroutines.launch
+import java.time.LocalDate
 
 class NotificationReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action != ACTION_SHOW) return
         val timeKey = intent.getStringExtra(EXTRA_TIME_KEY)?.let { runCatching { TimeKey.valueOf(it) }.getOrNull() } ?: return
+        val date = intent.getStringExtra(EXTRA_DATE)?.let { runCatching { LocalDate.parse(it) }.getOrNull() }
+            ?: LocalDate.now(TR_ZONE)
         val variant = intent.getStringExtra(EXTRA_VARIANT)?.let { runCatching { NotificationVariant.valueOf(it) }.getOrNull() } ?: return
         val beforeMinutes = intent.getIntExtra(EXTRA_BEFORE_MINUTES, 0)
         val requestCode = intent.getIntExtra(EXTRA_REQUEST_CODE, 0)
@@ -44,12 +49,14 @@ class NotificationReceiver : BroadcastReceiver() {
                     vibration = vibration,
                     notificationId = requestCode,
                     channelId = channelId,
+                    timeKey = timeKey,
+                    date = date.toString(),
                 ),
             )
             if (!started && hasNotificationPermission(context)) {
                 val fallbackChannel = (app?.container?.channelManager ?: NotificationChannelManager(context))
                     .ensureFallbackAlarmChannel(timeKey, variant, soundUri, vibration)
-                postFallbackAlarm(context, requestCode, title, soundUri, vibration, fallbackChannel)
+                postFallbackAlarm(context, requestCode, title, soundUri, vibration, fallbackChannel, timeKey, date)
             }
         } else if (hasNotificationPermission(context)) {
             val launchIntent = context.packageManager.getLaunchIntentForPackage(context.packageName) ?: Intent()
@@ -60,7 +67,7 @@ class NotificationReceiver : BroadcastReceiver() {
                 launchIntent,
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
             )
-            val notification = NotificationCompat.Builder(context, channelId)
+            val builder = NotificationCompat.Builder(context, channelId)
                 .setSmallIcon(R.drawable.ic_stat_notify)
                 .setContentTitle(title)
                 .setContentText("Açık Namaz")
@@ -69,8 +76,21 @@ class NotificationReceiver : BroadcastReceiver() {
                 .setCategory(NotificationCompat.CATEGORY_REMINDER)
                 .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
                 .setPriority(NotificationCompat.PRIORITY_HIGH)
-                .build()
-            notifySafe(context, requestCode, notification)
+            if (timeKey.prayer != null) {
+                builder.addAction(
+                    R.drawable.ic_action_done,
+                    "Kıldım",
+                    NotificationActionReceiver.markPendingIntent(
+                        context = context,
+                        requestCode = requestCode,
+                        notificationId = requestCode,
+                        timeKey = timeKey,
+                        date = date.toString(),
+                        stopAlarm = false,
+                    ),
+                )
+            }
+            notifySafe(context, requestCode, builder.build())
         }
 
         if (app != null) {
@@ -96,6 +116,8 @@ class NotificationReceiver : BroadcastReceiver() {
         soundUri: String?,
         vibration: Boolean,
         channelId: String,
+        timeKey: TimeKey,
+        date: LocalDate,
     ) {
         val alarmIntent = AlarmActivity.intentFor(
             context = context,
@@ -104,6 +126,8 @@ class NotificationReceiver : BroadcastReceiver() {
             vibration = vibration,
             notificationId = requestCode,
             channelId = channelId,
+            timeKey = timeKey,
+            date = date.toString(),
         )
         val alarmPendingIntent = PendingIntent.getActivity(
             context,
@@ -111,7 +135,7 @@ class NotificationReceiver : BroadcastReceiver() {
             alarmIntent,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
-        val notification = NotificationCompat.Builder(context, channelId)
+        val builder = NotificationCompat.Builder(context, channelId)
             .setSmallIcon(R.drawable.ic_stat_notify)
             .setContentTitle(title)
             .setContentText("Durdurmak için dokun")
@@ -122,8 +146,31 @@ class NotificationReceiver : BroadcastReceiver() {
             .setCategory(NotificationCompat.CATEGORY_ALARM)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .setPriority(NotificationCompat.PRIORITY_MAX)
-            .build()
-        notifySafe(context, requestCode, notification)
+        if (timeKey.prayer != null) {
+            builder.addAction(
+                R.drawable.ic_action_done,
+                "Kıldım",
+                NotificationActionReceiver.markPendingIntent(
+                    context = context,
+                    requestCode = requestCode,
+                    notificationId = requestCode,
+                    timeKey = timeKey,
+                    date = date.toString(),
+                    stopAlarm = true,
+                ),
+            )
+        }
+        builder.addAction(
+            R.drawable.ic_stat_notify,
+            "Kapat",
+            NotificationActionReceiver.dismissPendingIntent(
+                context = context,
+                requestCode = requestCode,
+                notificationId = requestCode,
+                stopAlarm = true,
+            ),
+        )
+        notifySafe(context, requestCode, builder.build())
     }
 
     companion object {
@@ -136,11 +183,13 @@ class NotificationReceiver : BroadcastReceiver() {
         const val EXTRA_ALARM = "alarm"
         const val EXTRA_SOUND_URI = "sound_uri"
         const val EXTRA_VIBRATION = "vibration"
+        const val EXTRA_DATE = "date"
 
         fun intentFor(context: Context, event: NotificationEvent, channelId: String, config: NotificationConfig): Intent =
             Intent(context, NotificationReceiver::class.java)
                 .setAction(ACTION_SHOW)
                 .putExtra(EXTRA_TIME_KEY, event.timeKey.name)
+                .putExtra(EXTRA_DATE, event.date.toString())
                 .putExtra(EXTRA_VARIANT, event.variant.name)
                 .putExtra(EXTRA_BEFORE_MINUTES, event.beforeMinutes)
                 .putExtra(EXTRA_REQUEST_CODE, event.requestCode)

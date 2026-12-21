@@ -21,12 +21,16 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import com.aciknamaz.app.R
+import com.aciknamaz.app.domain.TimeKey
+import com.aciknamaz.app.domain.prayer
 
 internal const val EXTRA_ALARM_TITLE = "title"
 internal const val EXTRA_ALARM_SOUND_URI = "sound_uri"
 internal const val EXTRA_ALARM_VIBRATION = "vibration"
 internal const val EXTRA_ALARM_NOTIFICATION_ID = "notification_id"
 internal const val EXTRA_ALARM_CHANNEL_ID = "channel_id"
+internal const val EXTRA_ALARM_TIME_KEY = "time_key"
+internal const val EXTRA_ALARM_DATE = "date"
 
 internal data class AlarmSpec(
     val title: String,
@@ -34,6 +38,8 @@ internal data class AlarmSpec(
     val vibration: Boolean,
     val notificationId: Int,
     val channelId: String?,
+    val timeKey: TimeKey? = null,
+    val date: String? = null,
 )
 
 class AlarmService : Service() {
@@ -111,6 +117,8 @@ class AlarmService : Service() {
             vibration = spec.vibration,
             notificationId = spec.notificationId,
             channelId = channelId,
+            timeKey = spec.timeKey,
+            date = spec.date,
         )
         val contentIntent = PendingIntent.getActivity(
             this,
@@ -124,19 +132,33 @@ class AlarmService : Service() {
             Intent(this, AlarmService::class.java).setAction(ACTION_STOP),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
-        return NotificationCompat.Builder(this, channelId)
+        val builder = NotificationCompat.Builder(this, channelId)
             .setSmallIcon(R.drawable.ic_stat_notify)
             .setContentTitle(spec.title)
             .setContentText("Durdurmak için dokun")
             .setContentIntent(contentIntent)
             .setFullScreenIntent(contentIntent, true)
-            .addAction(R.drawable.ic_stat_notify, "Kapat", stopIntent)
             .setAutoCancel(false)
             .setOngoing(true)
             .setCategory(NotificationCompat.CATEGORY_ALARM)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .setPriority(NotificationCompat.PRIORITY_MAX)
-            .build()
+        if (spec.timeKey?.prayer != null) {
+            builder.addAction(
+                R.drawable.ic_action_done,
+                "Kıldım",
+                NotificationActionReceiver.markPendingIntent(
+                    context = this,
+                    requestCode = spec.notificationId,
+                    notificationId = spec.notificationId,
+                    timeKey = spec.timeKey,
+                    date = spec.date,
+                    stopAlarm = true,
+                ),
+            )
+        }
+        builder.addAction(R.drawable.ic_stat_notify, "Kapat", stopIntent)
+        return builder.build()
     }
 
     private fun parseSpec(intent: Intent): AlarmSpec? {
@@ -148,6 +170,9 @@ class AlarmService : Service() {
             vibration = intent.getBooleanExtra(EXTRA_ALARM_VIBRATION, true),
             notificationId = intent.getIntExtra(EXTRA_ALARM_NOTIFICATION_ID, -1),
             channelId = channelId,
+            timeKey = intent.getStringExtra(EXTRA_ALARM_TIME_KEY)
+                ?.let { runCatching { TimeKey.valueOf(it) }.getOrNull() },
+            date = intent.getStringExtra(EXTRA_ALARM_DATE),
         )
     }
 
@@ -166,6 +191,8 @@ class AlarmService : Service() {
             vibration: Boolean,
             notificationId: Int,
             channelId: String,
+            timeKey: TimeKey? = null,
+            date: String? = null,
         ): Intent = Intent(context, AlarmService::class.java)
             .setAction(ACTION_START)
             .putExtra(EXTRA_ALARM_TITLE, title)
@@ -173,6 +200,10 @@ class AlarmService : Service() {
             .putExtra(EXTRA_ALARM_VIBRATION, vibration)
             .putExtra(EXTRA_ALARM_NOTIFICATION_ID, notificationId)
             .putExtra(EXTRA_ALARM_CHANNEL_ID, channelId)
+            .apply {
+                if (timeKey != null) putExtra(EXTRA_ALARM_TIME_KEY, timeKey.name)
+                if (date != null) putExtra(EXTRA_ALARM_DATE, date)
+            }
 
         internal fun start(context: Context, spec: AlarmSpec): Boolean {
             val channelId = spec.channelId ?: return false
@@ -186,6 +217,8 @@ class AlarmService : Service() {
                         vibration = spec.vibration,
                         notificationId = spec.notificationId,
                         channelId = channelId,
+                        timeKey = spec.timeKey,
+                        date = spec.date,
                     ),
                 )
             }.isSuccess

@@ -11,6 +11,9 @@ import com.aciknamaz.app.App
 import com.aciknamaz.app.R
 import com.aciknamaz.app.domain.AlertStyle
 import com.aciknamaz.app.domain.NotificationConfig
+import com.aciknamaz.app.domain.TR_ZONE
+import com.aciknamaz.app.domain.prayer
+import java.time.LocalDate
 
 object NotificationTester {
     internal const val TEST_ALARM_NOTIFICATION_ID = 19997
@@ -26,6 +29,8 @@ object NotificationTester {
                 vibration = config.vibration,
                 notificationId = TEST_ALARM_NOTIFICATION_ID,
                 channelId = channelId,
+                timeKey = config.timeKey,
+                date = LocalDate.now(TR_ZONE).toString(),
             )
             if (!AlarmService.start(context, spec)) return false
             return runCatching {
@@ -44,7 +49,7 @@ object NotificationTester {
             launchIntent,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
-        val notification = NotificationCompat.Builder(context, channelId)
+        val builder = NotificationCompat.Builder(context, channelId)
             .setSmallIcon(R.drawable.ic_stat_notify)
             .setContentTitle("Test bildirimi")
             .setContentText("${config.timeKey.label} bildirimi çalışıyor.")
@@ -53,8 +58,21 @@ object NotificationTester {
             .setCategory(NotificationCompat.CATEGORY_REMINDER)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
             .setPriority(NotificationCompat.PRIORITY_HIGH)
-            .build()
-        NotificationManagerCompat.from(context).notify(TEST_NOTIFICATION_ID, notification)
+        if (config.timeKey.prayer != null) {
+            builder.addAction(
+                R.drawable.ic_action_done,
+                "Kıldım",
+                NotificationActionReceiver.markPendingIntent(
+                    context = context,
+                    requestCode = TEST_REQUEST_CODE,
+                    notificationId = TEST_NOTIFICATION_ID,
+                    timeKey = config.timeKey,
+                    date = LocalDate.now(TR_ZONE).toString(),
+                    stopAlarm = false,
+                ),
+            )
+        }
+        NotificationManagerCompat.from(context).notify(TEST_NOTIFICATION_ID, builder.build())
         return true
     }
 
