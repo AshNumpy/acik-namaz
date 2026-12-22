@@ -9,6 +9,7 @@ import com.aciknamaz.app.data.repository.PrayerTimesRepository
 import com.aciknamaz.app.data.repository.SettingsRepository
 import com.aciknamaz.app.domain.NotificationPlanner
 import com.aciknamaz.app.domain.TR_ZONE
+import com.aciknamaz.app.domain.findNextTimeAfter
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import java.time.LocalDate
@@ -57,7 +58,9 @@ class AlarmScheduler(
             val config = settings.notifications[event.timeKey] ?: return@forEach
             val channelId = channelManager.ensureChannel(config, event.variant)
             activeChannels += channelId
-            val intent = NotificationReceiver.intentFor(context, event, channelId, config)
+            val eventTime = event.triggerAt.atZone(TR_ZONE).toLocalDateTime()
+            val nextTime = findNextTimeAfter(eventTime, days)
+            val intent = NotificationReceiver.intentFor(context, event, channelId, config, nextTime)
             val pendingIntent = PendingIntent.getBroadcast(
                 context,
                 event.requestCode,

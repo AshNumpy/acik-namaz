@@ -20,6 +20,8 @@ class NotificationActionReceiver : BroadcastReceiver() {
         val stopAlarm = intent.getBooleanExtra(EXTRA_STOP_ALARM, false)
         if (notificationId >= 0) {
             NotificationManagerCompat.from(context).cancel(notificationId)
+            (context.applicationContext as? App)?.container?.prayerNotificationManager
+                ?.onNotificationRemoved(notificationId)
         }
         if (stopAlarm) {
             context.stopService(Intent(context, AlarmService::class.java))

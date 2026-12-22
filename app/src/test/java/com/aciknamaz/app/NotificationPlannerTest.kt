@@ -5,7 +5,10 @@ import com.aciknamaz.app.domain.NotificationConfig
 import com.aciknamaz.app.domain.NotificationPlanner
 import com.aciknamaz.app.domain.NotificationVariant
 import com.aciknamaz.app.domain.TimeKey
+import com.aciknamaz.app.domain.UpcomingTime
 import com.aciknamaz.app.domain.defaultNotifications
+import com.aciknamaz.app.domain.findNextTimeAfter
+import com.aciknamaz.app.domain.nextPrayerText
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
@@ -115,5 +118,26 @@ class NotificationPlannerTest {
     fun `title matches specification`() {
         assertEquals("Öğle vakti girdi", NotificationPlanner.title(TimeKey.OGLE, NotificationVariant.AT_TIME, 0))
         assertEquals("Öğle vaktine 15 dakika kaldı", NotificationPlanner.title(TimeKey.OGLE, NotificationVariant.BEFORE, 15))
+    }
+
+    @Test
+    fun `next time after finds next vakit across days`() {
+        val days = listOf(day(baseDate), day(baseDate.plusDays(1)))
+        val beforeAksam = LocalDateTime.of(baseDate, LocalTime.of(17, 0))
+        assertEquals(TimeKey.AKSAM, findNextTimeAfter(beforeAksam, days)?.timeKey)
+        val exactAksam = LocalDateTime.of(baseDate, LocalTime.of(17, 44))
+        assertEquals(TimeKey.YATSI, findNextTimeAfter(exactAksam, days)?.timeKey)
+        val afterYatsi = LocalDateTime.of(baseDate, LocalTime.of(21, 0))
+        val next = findNextTimeAfter(afterYatsi, days)!!
+        assertEquals(TimeKey.IMSAK, next.timeKey)
+        assertEquals(baseDate.plusDays(1), next.date)
+    }
+
+    @Test
+    fun `next time text and epoch round trip`() {
+        val next = UpcomingTime(TimeKey.YATSI, baseDate, LocalTime.of(19, 10))
+        assertEquals("Sonraki vakit: Yatsı 19:10", nextPrayerText(next))
+        val restored = UpcomingTime.fromEpochMillis(next.epochMillis(), TimeKey.YATSI)
+        assertEquals(next, restored)
     }
 }

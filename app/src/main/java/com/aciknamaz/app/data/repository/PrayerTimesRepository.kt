@@ -103,6 +103,18 @@ class PrayerTimesRepository(
         return Result.success(HomeLoad(todayTimes, tomorrowTimes, offline, errorMessage))
     }
 
+    suspend fun loadCachedDays(location: LocationSelection, startDate: LocalDate, count: Int): List<DayTimes> {
+        val endDate = startDate.plusDays((count - 1).toLong())
+        val months = listOf(YearMonth.from(startDate), YearMonth.from(endDate)).distinct()
+        val collected = mutableListOf<DayTimes>()
+        for (month in months) {
+            collected += readCache(location.districtId, month).orEmpty()
+        }
+        return collected.distinctBy { it.date }
+            .filter { !it.date.isBefore(startDate) && !it.date.isAfter(endDate) }
+            .sortedBy { it.date }
+    }
+
     suspend fun loadDays(location: LocationSelection, startDate: LocalDate, count: Int): Result<List<DayTimes>> {
         val endDate = startDate.plusDays((count - 1).toLong())
         val months = listOf(YearMonth.from(startDate), YearMonth.from(endDate)).distinct()

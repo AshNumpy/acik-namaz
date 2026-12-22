@@ -20,6 +20,7 @@ import com.aciknamaz.app.domain.NotificationPlanner
 import com.aciknamaz.app.domain.NotificationVariant
 import com.aciknamaz.app.domain.TimeKey
 import com.aciknamaz.app.domain.TR_ZONE
+import com.aciknamaz.app.domain.UpcomingTime
 import com.aciknamaz.app.domain.prayer
 import kotlinx.coroutines.launch
 import java.time.LocalDate
@@ -59,38 +60,23 @@ class NotificationReceiver : BroadcastReceiver() {
                 postFallbackAlarm(context, requestCode, title, soundUri, vibration, fallbackChannel, timeKey, date)
             }
         } else if (hasNotificationPermission(context)) {
-            val launchIntent = context.packageManager.getLaunchIntentForPackage(context.packageName) ?: Intent()
-            launchIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
-            val contentIntent = PendingIntent.getActivity(
-                context,
-                requestCode,
-                launchIntent,
-                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
-            )
-            val builder = NotificationCompat.Builder(context, channelId)
-                .setSmallIcon(R.drawable.ic_stat_notify)
-                .setContentTitle(title)
-                .setContentText("Açık Namaz")
-                .setContentIntent(contentIntent)
-                .setAutoCancel(true)
-                .setCategory(NotificationCompat.CATEGORY_REMINDER)
-                .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
-                .setPriority(NotificationCompat.PRIORITY_HIGH)
-            if (timeKey.prayer != null) {
-                builder.addAction(
-                    R.drawable.ic_action_done,
-                    "Kıldım",
-                    NotificationActionReceiver.markPendingIntent(
-                        context = context,
-                        requestCode = requestCode,
-                        notificationId = requestCode,
-                        timeKey = timeKey,
-                        date = date.toString(),
-                        stopAlarm = false,
-                    ),
-                )
+            val nextEpochMs = intent.getLongExtra(EXTRA_NEXT_TIME_AT, -1L)
+            val nextKey = intent.getStringExtra(EXTRA_NEXT_TIME_KEY)
+                ?.let { runCatching { TimeKey.valueOf(it) }.getOrNull() }
+            val nextTime = if (nextEpochMs > 0L && nextKey != null) {
+                UpcomingTime.fromEpochMillis(nextEpochMs, nextKey)
+            } else {
+                null
             }
-            notifySafe(context, requestCode, builder.build())
+            app?.container?.prayerNotificationManager?.post(
+                notificationId = requestCode,
+                requestCode = requestCode,
+                channelId = channelId,
+                title = title,
+                timeKey = timeKey,
+                date = date.toString(),
+                target = nextTime,
+            )
         }
 
         if (app != null) {
@@ -184,8 +170,16 @@ class NotificationReceiver : BroadcastReceiver() {
         const val EXTRA_SOUND_URI = "sound_uri"
         const val EXTRA_VIBRATION = "vibration"
         const val EXTRA_DATE = "date"
+        const val EXTRA_NEXT_TIME_KEY = "next_time_key"
+        const val EXTRA_NEXT_TIME_AT = "next_time_at"
 
-        fun intentFor(context: Context, event: NotificationEvent, channelId: String, config: NotificationConfig): Intent =
+        fun intentFor(
+            context: Context,
+            event: NotificationEvent,
+            channelId: String,
+            config: NotificationConfig,
+            nextTime: UpcomingTime? = null,
+        ): Intent =
             Intent(context, NotificationReceiver::class.java)
                 .setAction(ACTION_SHOW)
                 .putExtra(EXTRA_TIME_KEY, event.timeKey.name)
@@ -196,7 +190,13 @@ class NotificationReceiver : BroadcastReceiver() {
                 .putExtra(EXTRA_CHANNEL_ID, channelId)
                 .putExtra(EXTRA_ALARM, config.alertStyle == AlertStyle.ALARM)
                 .putExtra(EXTRA_VIBRATION, config.vibration)
-                .apply { if (config.soundUri != null) putExtra(EXTRA_SOUND_URI, config.soundUri) }
+                .apply {
+                    if (config.soundUri != null) putExtra(EXTRA_SOUND_URI, config.soundUri)
+                    if (nextTime != null) {
+                        putExtra(EXTRA_NEXT_TIME_KEY, nextTime.timeKey.name)
+                        putExtra(EXTRA_NEXT_TIME_AT, nextTime.epochMillis())
+                    }
+                }
 
         fun hasNotificationPermission(context: Context): Boolean {
             val runtimeGranted = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||

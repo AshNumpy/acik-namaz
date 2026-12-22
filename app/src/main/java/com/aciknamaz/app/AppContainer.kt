@@ -13,6 +13,7 @@ import com.aciknamaz.app.data.repository.SettingsRepository
 import com.aciknamaz.app.data.repository.VerseRepository
 import com.aciknamaz.app.notifications.AlarmScheduler
 import com.aciknamaz.app.notifications.NotificationChannelManager
+import com.aciknamaz.app.notifications.PrayerNotificationManager
 import com.aciknamaz.app.qibla.LocationProvider
 import com.aciknamaz.app.update.UpdateRepository
 import kotlinx.coroutines.CoroutineScope
@@ -37,6 +38,11 @@ class AppContainer(context: Context) {
     val locationProvider = LocationProvider(appContext)
     val updateRepository = UpdateRepository(appContext)
     val channelManager = NotificationChannelManager(appContext)
+    val prayerNotificationManager = PrayerNotificationManager(
+        context = appContext,
+        settingsRepository = settingsRepository,
+        prayerTimesRepository = prayerTimesRepository,
+    )
     val alarmScheduler = AlarmScheduler(
         context = appContext,
         settingsRepository = settingsRepository,

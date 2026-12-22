@@ -416,8 +416,8 @@ fun NotificationDetailScreen(
                     onClick = {
                         previewRingtone?.stop()
                         previewRingtone = null
-                        val shown = NotificationTester.showTest(context, config)
                         scope.launch {
+                            val shown = NotificationTester.showTest(context, config)
                             snackbarHostState.currentSnackbarData?.dismiss()
                             snackbarHostState.showSnackbar(
                                 when {

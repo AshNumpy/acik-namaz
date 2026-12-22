@@ -2,6 +2,7 @@ package com.aciknamaz.app.domain
 
 import kotlinx.serialization.Serializable
 import java.time.DayOfWeek
+import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
@@ -119,6 +120,16 @@ data class UpcomingTime(
     val time: LocalTime,
 ) {
     val dateTime: LocalDateTime get() = LocalDateTime.of(date, time)
+
+    fun epochMillis(zone: ZoneId = TR_ZONE): Long =
+        dateTime.atZone(zone).toInstant().toEpochMilli()
+
+    companion object {
+        fun fromEpochMillis(epochMillis: Long, timeKey: TimeKey): UpcomingTime {
+            val local = LocalDateTime.ofInstant(Instant.ofEpochMilli(epochMillis), TR_ZONE)
+            return UpcomingTime(timeKey, local.toLocalDate(), local.toLocalTime())
+        }
+    }
 }
 
 fun findNextTime(now: LocalDateTime, today: DayTimes, tomorrow: DayTimes?): UpcomingTime? {
@@ -130,6 +141,21 @@ fun findNextTime(now: LocalDateTime, today: DayTimes, tomorrow: DayTimes?): Upco
     val next = tomorrow ?: return null
     return UpcomingTime(TimeKey.IMSAK, next.date, next.imsak).takeIf { it.dateTime.isAfter(now) }
 }
+
+fun findNextTimeAfter(now: LocalDateTime, days: List<DayTimes>): UpcomingTime? {
+    for (day in days.sortedBy { it.date }) {
+        for (key in TimeKey.entries) {
+            val time = day.timeOf(key)
+            if (LocalDateTime.of(day.date, time).isAfter(now)) {
+                return UpcomingTime(key, day.date, time)
+            }
+        }
+    }
+    return null
+}
+
+fun nextPrayerText(next: UpcomingTime): String =
+    "Sonraki vakit: ${next.timeKey.label} ${formatTime(next.time)}"
 
 fun countdownSeconds(now: LocalDateTime, target: UpcomingTime): Long =
     java.time.Duration.between(now, target.dateTime).seconds.coerceAtLeast(0)
