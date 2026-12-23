@@ -15,6 +15,7 @@ import com.aciknamaz.app.notifications.AlarmScheduler
 import com.aciknamaz.app.notifications.NotificationChannelManager
 import com.aciknamaz.app.notifications.PrayerNotificationManager
 import com.aciknamaz.app.qibla.LocationProvider
+import com.aciknamaz.app.update.UpdateCenter
 import com.aciknamaz.app.update.UpdateRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -37,6 +38,7 @@ class AppContainer(context: Context) {
     val verseRepository = VerseRepository(appContext)
     val locationProvider = LocationProvider(appContext)
     val updateRepository = UpdateRepository(appContext)
+    val updateCenter = UpdateCenter(appContext, updateRepository, applicationScope)
     val channelManager = NotificationChannelManager(appContext)
     val prayerNotificationManager = PrayerNotificationManager(
         context = appContext,

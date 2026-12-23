@@ -24,6 +24,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.outlined.ChevronLeft
 import androidx.compose.material.icons.outlined.ChevronRight
 import androidx.compose.material3.CircularProgressIndicator
@@ -43,6 +44,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -56,6 +60,7 @@ import com.aciknamaz.app.domain.DayTimes
 import com.aciknamaz.app.domain.Prayer
 import com.aciknamaz.app.domain.TimeKey
 import com.aciknamaz.app.domain.activeTimeKey
+import com.aciknamaz.app.domain.allPrayersCompleted
 import com.aciknamaz.app.domain.formatDayHeader
 import com.aciknamaz.app.domain.formatMonthTitle
 import com.aciknamaz.app.domain.formatTime
@@ -131,6 +136,7 @@ fun CalendarScreen() {
                     Row(
                         modifier = Modifier.fillMaxWidth().padding(horizontal = Spacing.sm),
                         verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(Spacing.md),
                     ) {
                         Box(
                             modifier = Modifier
@@ -138,25 +144,36 @@ fun CalendarScreen() {
                                 .clip(CircleShape)
                                 .background(NamazTheme.colors.accent),
                         )
-                        Spacer(Modifier.width(Spacing.xs))
                         Text(
-                            "Kılınan vakit",
+                            "Kılınan",
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
-                        Spacer(Modifier.width(Spacing.lg))
                         Box(
                             modifier = Modifier
                                 .size(Sizes.dot)
                                 .clip(CircleShape)
                                 .background(NamazTheme.colors.mutedForeground.copy(alpha = 0.35f)),
                         )
-                        Spacer(Modifier.width(Spacing.xs))
                         Text(
-                            "Kılınmayan vakit",
+                            "Kılınmayan",
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Icon(
+                                Icons.Filled.Star,
+                                contentDescription = null,
+                                tint = NamazTheme.colors.star,
+                                modifier = Modifier.size(11.dp),
+                            )
+                            Spacer(Modifier.width(Spacing.xs))
+                            Text(
+                                "Tüm vakitler",
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
                     }
                 }
             }
@@ -414,11 +431,19 @@ private fun CalendarDayCell(
     modifier: Modifier = Modifier,
 ) {
     val colors = NamazTheme.colors
+    val star = colors.star
+    val completed = allPrayersCompleted(records)
     val isFuture = date.isAfter(today)
     val isToday = date == today
     val prayedCount = records.size
-    val dayDescription = "${formatTurkishDate(date)}, $prayedCount/5 vakit kılındı" + if (isFuture) ", gelecek gün" else ""
+    val dayDescription = buildString {
+        append("${formatTurkishDate(date)}, $prayedCount/5 vakit kılındı")
+        if (completed) append(", tüm vakitler tamamlandı")
+        if (isFuture) append(", gelecek gün")
+    }
     val shape = RoundedCornerShape(10.dp)
+    val glowAlpha = if (completed) 0.23f else 0f
+    val glowBorderAlpha = if (completed) 0.55f else 0f
 
     Column(
         modifier = modifier
@@ -427,8 +452,26 @@ private fun CalendarDayCell(
             .clip(shape)
             .background(if (selected) colors.accentContainer else Color.Transparent)
             .then(
-                if (isToday) Modifier.border(BorderStroke(Sizes.todayBorder, MaterialTheme.colorScheme.primary), shape)
-                else Modifier
+                if (completed) Modifier.drawBehind {
+                    drawRect(
+                        brush = Brush.radialGradient(
+                            colors = listOf(
+                                star.copy(alpha = glowAlpha),
+                                star.copy(alpha = glowAlpha * 0.35f),
+                                Color.Transparent,
+                            ),
+                            center = Offset(size.width / 2f, size.height * 0.45f),
+                            radius = size.maxDimension * 0.78f,
+                        ),
+                    )
+                } else Modifier
+            )
+            .then(
+                when {
+                    isToday -> Modifier.border(BorderStroke(Sizes.todayBorder, MaterialTheme.colorScheme.primary), shape)
+                    completed -> Modifier.border(BorderStroke(1.dp, star.copy(alpha = glowBorderAlpha)), shape)
+                    else -> Modifier
+                }
             )
             .clickable(
                 enabled = !isFuture,
@@ -444,28 +487,55 @@ private fun CalendarDayCell(
             text = date.dayOfMonth.toString(),
             style = MaterialTheme.typography.labelLarge.copy(
                 fontFeatureSettings = "tnum",
-                fontWeight = if (isToday) androidx.compose.ui.text.font.FontWeight.SemiBold else androidx.compose.ui.text.font.FontWeight.Medium,
+                fontWeight = if (isToday || completed) FontWeight.SemiBold else FontWeight.Medium,
             ),
             color = if (isFuture) colors.mutedForeground.copy(alpha = 0.45f) else colors.foreground,
         )
         Spacer(Modifier.height(5.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(2.5.dp)) {
-            Prayer.entries.forEach { prayer ->
-                val prayed = prayer in records
-                Box(
-                    modifier = Modifier
-                        .size(Sizes.dot)
-                        .clip(CircleShape)
-                        .background(
-                            when {
-                                isFuture -> colors.mutedForeground.copy(alpha = 0.15f)
-                                prayed -> colors.accent
-                                else -> colors.mutedForeground.copy(alpha = 0.35f)
-                            }
-                        ),
-                )
+        if (completed) {
+            CompletedDayStar()
+        } else {
+            Row(horizontalArrangement = Arrangement.spacedBy(2.5.dp)) {
+                Prayer.entries.forEach { prayer ->
+                    val prayed = prayer in records
+                    Box(
+                        modifier = Modifier
+                            .size(Sizes.dot)
+                            .clip(CircleShape)
+                            .background(
+                                when {
+                                    isFuture -> colors.mutedForeground.copy(alpha = 0.15f)
+                                    prayed -> colors.accent
+                                    else -> colors.mutedForeground.copy(alpha = 0.35f)
+                                }
+                            ),
+                    )
+                }
             }
         }
+    }
+}
+
+@Composable
+private fun CompletedDayStar() {
+    val star = NamazTheme.colors.star
+    Box(modifier = Modifier.size(18.dp), contentAlignment = Alignment.Center) {
+        Box(
+            modifier = Modifier
+                .size(18.dp)
+                .background(
+                    Brush.radialGradient(
+                        colors = listOf(star.copy(alpha = 0.75f), Color.Transparent),
+                    ),
+                    CircleShape,
+                ),
+        )
+        Icon(
+            Icons.Filled.Star,
+            contentDescription = null,
+            tint = star,
+            modifier = Modifier.size(13.dp),
+        )
     }
 }
 
@@ -482,6 +552,25 @@ private fun DayDetailContent(
             .padding(bottom = Spacing.xxxl),
     ) {
         Text(formatDayHeader(date), style = MaterialTheme.typography.titleLarge)
+        if (allPrayersCompleted(records)) {
+            Spacer(Modifier.height(Spacing.sm))
+            Row(
+                modifier = Modifier
+                    .clip(Radius.pill)
+                    .background(NamazTheme.colors.star.copy(alpha = 0.14f))
+                    .padding(horizontal = Spacing.md, vertical = Spacing.xs + 2.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(
+                    Icons.Filled.Star,
+                    contentDescription = null,
+                    tint = NamazTheme.colors.star,
+                    modifier = Modifier.size(14.dp),
+                )
+                Spacer(Modifier.width(Spacing.xs))
+                Text("Tüm vakitler tamamlandı", style = MaterialTheme.typography.labelLarge)
+            }
+        }
         Spacer(Modifier.height(Spacing.lg))
         Prayer.entries.forEach { prayer ->
             val prayed = prayer in records

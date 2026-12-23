@@ -6,6 +6,7 @@ import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -21,16 +22,23 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Alarm
 import androidx.compose.material.icons.outlined.BatteryAlert
 import androidx.compose.material.icons.outlined.ChevronRight
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.LocationOn
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.NotificationsActive
 import androidx.compose.material.icons.outlined.NotificationsOff
+import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -39,8 +47,10 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
@@ -49,6 +59,7 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -56,11 +67,14 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -85,7 +99,9 @@ import com.aciknamaz.app.ui.theme.Radius
 import com.aciknamaz.app.ui.theme.Sizes
 import com.aciknamaz.app.ui.theme.Spacing
 import com.aciknamaz.app.update.ApkInstaller
+import com.aciknamaz.app.update.AvailableUpdate
 import com.aciknamaz.app.update.UpdateEvents
+import com.aciknamaz.app.update.UpdateUiState
 import com.aciknamaz.app.update.formatSize
 import com.aciknamaz.app.util.soundLabel
 import kotlinx.coroutines.Dispatchers
@@ -104,6 +120,8 @@ fun SettingsScreen(
     val pendingImport by viewModel.pendingImport.collectAsStateWithLifecycle()
     val updateState by viewModel.updateState.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val listState = rememberLazyListState()
+    val updateAvailable = updateState is UpdateUiState.Available
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     val permissionHandle = rememberNotificationPermissionHandle()
@@ -114,6 +132,7 @@ fun SettingsScreen(
         permissionHandle.refresh()
     }
     var pendingExportText by remember { mutableStateOf<String?>(null) }
+    var showUpdateNotes by remember { mutableStateOf(false) }
     val createDocumentLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.CreateDocument("application/json"),
     ) { uri ->
@@ -174,8 +193,16 @@ fun SettingsScreen(
         }
     }
 
+    LaunchedEffect(updateAvailable) {
+        if (updateAvailable) {
+            withFrameNanos { }
+            listState.animateScrollToItem(SETTINGS_BOTTOM_INDEX)
+        }
+    }
+
     Box(modifier = Modifier.fillMaxSize()) {
         LazyColumn(
+            state = listState,
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(horizontal = Spacing.lg, vertical = Spacing.xl),
             verticalArrangement = Arrangement.spacedBy(Spacing.lg),
@@ -396,26 +423,20 @@ fun SettingsScreen(
                             }
                         }
                         Spacer(Modifier.height(Spacing.md))
-                        OutlinedButton(
-                            onClick = viewModel::checkForUpdate,
-                            enabled = updateState !is UpdateUiState.Checking &&
-                                updateState !is UpdateUiState.Downloading,
-                            modifier = Modifier.fillMaxWidth().heightIn(min = Sizes.touch),
-                            shape = Radius.inner,
-                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
-                        ) {
-                            if (updateState is UpdateUiState.Checking) {
-                                CircularProgressIndicator(
-                                    modifier = Modifier.size(16.dp),
-                                    strokeWidth = 2.dp,
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                )
-                                Spacer(Modifier.width(Spacing.sm))
-                                Text("Kontrol ediliyor…", style = MaterialTheme.typography.labelLarge)
-                            } else {
-                                Text("Güncelleme kontrol et", style = MaterialTheme.typography.labelLarge)
-                            }
-                        }
+                        UpdateActionArea(
+                            updateState = updateState,
+                            onCheck = viewModel::checkForUpdate,
+                            onShowNotes = { showUpdateNotes = true },
+                            onDownload = {
+                                if (ApkInstaller.canInstall(context)) {
+                                    viewModel.startUpdateDownload()
+                                } else {
+                                    pendingUpdateAfterPermission = true
+                                    installPermissionLauncher.launch(ApkInstaller.permissionSettingsIntent(context))
+                                }
+                            },
+                            onCancel = viewModel::cancelUpdate,
+                        )
                         Spacer(Modifier.height(Spacing.md))
                         Text(
                             "Veriler yalnızca bu cihazda; hesap, reklam, takip yok.",
@@ -477,69 +498,265 @@ fun SettingsScreen(
         )
     }
 
-    when (val state = updateState) {
+    val availableUpdate = (updateState as? UpdateUiState.Available)?.update
+    if (showUpdateNotes && availableUpdate != null) {
+        UpdateNotesSheet(
+            update = availableUpdate,
+            onDismiss = { showUpdateNotes = false },
+        )
+    }
+}
+
+@Composable
+private fun UpdateActionArea(
+    updateState: UpdateUiState,
+    onCheck: () -> Unit,
+    onShowNotes: () -> Unit,
+    onDownload: () -> Unit,
+    onCancel: () -> Unit,
+) {
+    when (updateState) {
+        UpdateUiState.Idle -> {
+            OutlinedButton(
+                onClick = onCheck,
+                modifier = Modifier.fillMaxWidth().heightIn(min = Sizes.touch),
+                shape = Radius.inner,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+            ) {
+                Icon(Icons.Outlined.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
+                Spacer(Modifier.width(Spacing.sm))
+                Text("Güncelleme kontrol et", style = MaterialTheme.typography.labelLarge)
+            }
+        }
+        UpdateUiState.Checking -> {
+            OutlinedButton(
+                onClick = {},
+                enabled = false,
+                modifier = Modifier.fillMaxWidth().heightIn(min = Sizes.touch),
+                shape = Radius.inner,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+            ) {
+                CircularProgressIndicator(
+                    modifier = Modifier.size(16.dp),
+                    strokeWidth = 2.dp,
+                    color = MaterialTheme.colorScheme.onSurface,
+                )
+                Spacer(Modifier.width(Spacing.sm))
+                Text("Kontrol ediliyor…", style = MaterialTheme.typography.labelLarge)
+            }
+        }
         is UpdateUiState.Available -> {
-            AlertDialog(
-                onDismissRequest = viewModel::dismissUpdate,
-                title = { Text("Güncelleme mevcut", style = MaterialTheme.typography.titleLarge) },
-                text = {
-                    val size = formatSize(state.update.sizeBytes)
+            val update = updateState.update
+            val size = formatSize(update.sizeBytes)
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(Radius.inner)
+                    .clickable(
+                        role = Role.Button,
+                        onClickLabel = "Yeni sürümdeki değişiklikleri gör",
+                        onClick = onShowNotes,
+                    )
+                    .padding(vertical = Spacing.xs),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(8.dp)
+                        .clip(CircleShape)
+                        .background(NamazTheme.colors.accent),
+                )
+                Spacer(Modifier.width(Spacing.sm))
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        "Yeni sürüm hazır: v${update.versionName}",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = NamazTheme.colors.accent,
+                    )
                     Text(
                         buildString {
-                            append("Açık Namaz v${state.update.versionName} yayınlandı")
-                            if (size.isNotEmpty()) append(" ($size)")
-                            append(". Güncelleme mevcut verilerini silmez.")
+                            if (size.isNotEmpty()) append("$size • ")
+                            append("Yenilikleri görmek için dokun")
                         },
-                        style = MaterialTheme.typography.bodyMedium,
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
-                },
-                confirmButton = {
-                    TextButton(
-                        onClick = {
-                            if (ApkInstaller.canInstall(context)) {
-                                viewModel.startUpdateDownload()
-                            } else {
-                                pendingUpdateAfterPermission = true
-                                installPermissionLauncher.launch(ApkInstaller.permissionSettingsIntent(context))
-                            }
-                        },
-                    ) {
-                        Text("Güncelle")
-                    }
-                },
-                dismissButton = {
-                    TextButton(onClick = viewModel::dismissUpdate) { Text("Vazgeç") }
-                },
-                containerColor = MaterialTheme.colorScheme.surface,
+                }
+                Icon(
+                    Icons.Outlined.ChevronRight,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            Spacer(Modifier.height(Spacing.sm))
+            UpdateNowButton(
+                text = "Yeni güncellemeleri al",
+                onClick = onDownload,
+                modifier = Modifier.fillMaxWidth(),
             )
         }
         is UpdateUiState.Downloading -> {
-            AlertDialog(
-                onDismissRequest = viewModel::cancelUpdate,
-                title = { Text("Güncelleme indiriliyor", style = MaterialTheme.typography.titleLarge) },
-                text = {
-                    Column {
-                        Text(
-                            "Açık Namaz v${state.update.versionName} indiriliyor (%${(state.progress * 100).toInt()})",
-                            style = MaterialTheme.typography.bodyMedium,
-                        )
-                        Spacer(Modifier.height(Spacing.md))
-                        LinearProgressIndicator(
-                            progress = { state.progress },
-                            modifier = Modifier.fillMaxWidth(),
-                        )
-                    }
-                },
-                confirmButton = {},
-                dismissButton = {
-                    TextButton(onClick = viewModel::cancelUpdate) { Text("İptal") }
-                },
-                containerColor = MaterialTheme.colorScheme.surface,
+            val update = updateState.update
+            val percent = (updateState.progress * 100).toInt().coerceIn(0, 100)
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    "v${update.versionName} indiriliyor",
+                    style = MaterialTheme.typography.labelLarge,
+                    modifier = Modifier.weight(1f),
+                )
+                Text(
+                    "%$percent",
+                    style = MaterialTheme.typography.labelLarge.copy(fontFeatureSettings = "tnum"),
+                    color = NamazTheme.colors.accent,
+                )
+            }
+            Spacer(Modifier.height(Spacing.sm))
+            LinearProgressIndicator(
+                progress = { updateState.progress },
+                modifier = Modifier.fillMaxWidth().height(6.dp).clip(Radius.pill),
+                color = NamazTheme.colors.accent,
+                trackColor = NamazTheme.colors.accentContainer,
             )
+            Spacer(Modifier.height(Spacing.xs))
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                TextButton(
+                    onClick = onCancel,
+                    contentPadding = PaddingValues(horizontal = Spacing.md, vertical = Spacing.xs),
+                ) {
+                    Text("İndirmeyi iptal et", style = MaterialTheme.typography.labelLarge)
+                }
+            }
         }
-        else -> Unit
     }
 }
+
+@Composable
+private fun UpdateNowButton(
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Button(
+        onClick = onClick,
+        modifier = modifier.height(Sizes.touch),
+        shape = Radius.inner,
+        colors = ButtonDefaults.buttonColors(
+            containerColor = NamazTheme.colors.accent,
+            contentColor = NamazTheme.colors.onAccent,
+        ),
+        elevation = ButtonDefaults.buttonElevation(
+            defaultElevation = 0.dp,
+            pressedElevation = 0.dp,
+        ),
+    ) {
+        Icon(Icons.Outlined.Download, contentDescription = null, modifier = Modifier.size(18.dp))
+        Spacer(Modifier.width(Spacing.sm))
+        Text(
+            text,
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.SemiBold,
+        )
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun UpdateNotesSheet(
+    update: AvailableUpdate,
+    onDismiss: () -> Unit,
+) {
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val scope = rememberCoroutineScope()
+    val closeSheet: () -> Unit = {
+        scope.launch { sheetState.hide() }.invokeOnCompletion { onDismiss() }
+    }
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = sheetState,
+        containerColor = MaterialTheme.colorScheme.surface,
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = Spacing.xl)
+                .padding(bottom = Spacing.xxxl),
+        ) {
+            Row(verticalAlignment = Alignment.Top) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text("Yeni sürümde neler var?", style = MaterialTheme.typography.titleLarge)
+                    Spacer(Modifier.height(Spacing.xs))
+                    val size = formatSize(update.sizeBytes)
+                    Text(
+                        buildString {
+                            append("Açık Namaz v${update.versionName}")
+                            if (size.isNotEmpty()) append(" • $size")
+                        },
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                IconButton(onClick = closeSheet) {
+                    Icon(Icons.Outlined.Close, contentDescription = "Kapat")
+                }
+            }
+            Spacer(Modifier.height(Spacing.lg))
+            ReleaseNotes(notes = update.notes)
+            Spacer(Modifier.height(Spacing.lg))
+            Text(
+                "Güncelleme mevcut verilerini silmez.",
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
+@Composable
+private fun ReleaseNotes(notes: String) {
+    val lines = notes.lines().map { it.trim() }.filter { it.isNotEmpty() }
+    if (lines.isEmpty()) {
+        Text(
+            "Bu sürüm için ayrıntılı değişiklik notu paylaşılmadı.",
+            style = MaterialTheme.typography.bodyMedium,
+        )
+        return
+    }
+    Column(verticalArrangement = Arrangement.spacedBy(Spacing.sm)) {
+        lines.forEach { raw ->
+            val isBullet = raw.startsWith("- ") || raw.startsWith("• ")
+            val line = raw.removePrefix("- ").removePrefix("• ").trim()
+            if (isBullet) {
+                Row(verticalAlignment = Alignment.Top) {
+                    Box(
+                        modifier = Modifier
+                            .padding(top = 7.dp)
+                            .size(5.dp)
+                            .clip(CircleShape)
+                            .background(NamazTheme.colors.accent),
+                    )
+                    Spacer(Modifier.width(Spacing.sm))
+                    Text(
+                        line,
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+            } else {
+                Text(
+                    line,
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontWeight = FontWeight.SemiBold,
+                )
+            }
+        }
+    }
+}
+
+private const val SETTINGS_BOTTOM_INDEX = 7
 
 @Composable
 private fun SectionLabel(text: String) {

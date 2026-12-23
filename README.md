@@ -9,7 +9,7 @@ Kotlin · Jetpack Compose · Material 3 · Room · DataStore · OkHttp
 - **Ana Sayfa:** Sıradaki vakit ve canlı geri sayım; 5 namaz için yatay dairesel "kıldım" seçicileri, günlük sayaç ve geri al Snackbar'ı.
 - **Bildirimler:** 6 vakit için ayrı aç/kapat; vakit girdiğinde / X dakika önce / ikisi birden; bildirim modunda bildirim başlığında bir sonraki vakte canlı geri sayım (siz silene kadar devam eder, sonraki vakit gelince yeni vakte döner); bildirimi genişletince çıkan **Kıldım** butonuyla uygulamaya girmeden namazı işaretleme; sistem sesleri, cihazdan özel ses dosyası (dosya seçici, en fazla 10 MB) veya Sessiz, önizleme ve titreşim; her vakit için **Bildirim** ya da tam ekran **Alarm** modu (ekranı açar, kilit ekranında gösterir, alarm sesi ve titreşimle kesilene kadar çalar; bildirimde ve alarm ekranında **Kıldım** / **Kapat**); test bildirimi/alarmı; boot sonrası alarmları yeniden kurma; bildirim/kesin alarm/tam ekran alarm/pil optimizasyonu izin kartları.
 - **Kıble:** Konum izni akışı, sabit Kaaba rozetli pusula kadranı, canlı "X° sağa/sola dön" talimatı, hizalanınca titreşim ve turuncu vurgu, kalibrasyon ipucu.
-- **Takvim:** Aylık ızgara ve günlük 5 turuncu nokta; geçmiş/şimdiki günler için gün detayı; altında 7 günlük haftalık vakitler tablosu.
+- **Takvim:** Aylık ızgara ve günlük 5 turuncu nokta; 5 vakit tamamlanan günler sabit altın yıldız ve ışıltıyla işaretlenir; geçmiş/şimdiki günler için gün detayı; altında 7 günlük haftalık vakitler tablosu.
 - **Günün Ayeti:** Gömülü 174 ayet; Türkçe meal, sure/ayet referansı, "Başka ayet" ve günlük deterministik seçim.
 - **Ayarlar:** Konum seçimi, tema (Sistem/Açık/Koyu), bildirim ayarları, JSON dışa/içe aktarma, kısa Hakkında ekranı.
 - **Çevrimdışı destek:** Aylık vakit cache'i; internet yokken son kaydedilen vakitler gösterilir.
@@ -36,7 +36,7 @@ APK çıktıları: `app/build/outputs/apk/release/app-release.apk` ve `app/build
 
 ## Güncelleme
 
-Uygulama içi güncelleme, Ayarlar > Hakkında > **Güncelleme kontrol et** ile başlatılır: GitHub'daki en son release (`tag_name` = `vX.Y.Z`, asset = `acik-namaz.apk`) kontrol edilir; yeni sürüm varsa APK indirilip SHA-256 doğrulanır ve sistem kurulum ekranı açılır. İlk güncellemede Android'in "Bilinmeyen uygulamalardan yükleme" izni bir kez verilmelidir. Aynı paket adı ve imza anahtarıyla kurulduğu için veriler korunur.
+Uygulama açılışta güncellemeleri sessizce kontrol eder; yeni sürüm varsa Ayarlar sekmesinde küçük bir nokta belirir ve popup açılmaz. Ayarlar'a girince ekran otomatik en alta kayar; **Yeni sürüm hazır** satırına dokununca alttan sürüm notları kartı açılır, **Yeni güncellemeleri al** butonu güncellemeyi indirip SHA-256 doğrulamasından sonra sistem kurulum ekranını açar. Manuel kontrol de Ayarlar > Hakkında > **Güncelleme kontrol et** ile yapılabilir. Güncelleme, GitHub'daki en son release (`tag_name` = `vX.Y.Z`, asset = `acik-namaz.apk`) üzerinden alınır; ilk güncellemede Android'in "Bilinmeyen uygulamalardan yükleme" izni bir kez verilmelidir. Aynı paket adı ve imza anahtarıyla kurulduğu için veriler korunur.
 
 Release kuralları: her sürümde `versionCode` artırılmalı, APK aynı keystore ile imzalanmalı ve asset adı `acik-namaz.apk` olmalıdır. Aksi halde uygulama içi güncelleme kurulamaz.
 

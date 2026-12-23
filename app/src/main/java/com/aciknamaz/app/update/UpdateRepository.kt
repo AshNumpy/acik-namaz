@@ -110,7 +110,12 @@ class UpdateRepository(
             ?: return "İndirilen dosya geçerli bir APK değil"
         if (info.packageName != context.packageName) return "APK farklı bir uygulamaya ait"
         val versionCode = PackageInfoCompat.getLongVersionCode(info)
-        if (versionCode <= BuildConfig.VERSION_CODE.toLong()) return "APK sürümü mevcut sürümden yeni değil"
+        val remoteVersionName = info.versionName
+        val isNewer = versionCode > BuildConfig.VERSION_CODE.toLong() ||
+            (versionCode == BuildConfig.VERSION_CODE.toLong() &&
+                remoteVersionName != null &&
+                isNewerVersion(remoteVersionName, BuildConfig.VERSION_NAME))
+        if (!isNewer) return "APK sürümü mevcut sürümden yeni değil"
         return null
     }
 

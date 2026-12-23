@@ -7,3 +7,6 @@ data class PrayerRecord(
     val prayer: Prayer,
     val completedAt: Long,
 )
+
+fun allPrayersCompleted(records: Set<Prayer>): Boolean =
+    Prayer.entries.all { it in records }

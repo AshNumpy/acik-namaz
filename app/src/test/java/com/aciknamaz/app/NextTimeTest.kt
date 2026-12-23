@@ -3,6 +3,7 @@ package com.aciknamaz.app
 import com.aciknamaz.app.domain.DayTimes
 import com.aciknamaz.app.domain.Prayer
 import com.aciknamaz.app.domain.TimeKey
+import com.aciknamaz.app.domain.allPrayersCompleted
 import com.aciknamaz.app.domain.countdownSeconds
 import com.aciknamaz.app.domain.defaultNotifications
 import com.aciknamaz.app.domain.findNextTime
@@ -101,5 +102,12 @@ class NextTimeTest {
         assertEquals(3840L, countdownSeconds(now, next))
         assertEquals("01:04:00", formatCountdown(3840))
         assertEquals("00:00:00", formatCountdown(-5))
+    }
+
+    @Test
+    fun `all prayers completed requires all five prayers`() {
+        assertTrue(allPrayersCompleted(Prayer.entries.toSet()))
+        assertFalse(allPrayersCompleted(Prayer.entries.drop(1).toSet()))
+        assertFalse(allPrayersCompleted(emptySet()))
     }
 }

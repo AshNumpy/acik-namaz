@@ -14,6 +14,8 @@ val keystoreProperties = Properties().apply {
         keystorePropertiesFile.inputStream().use { input -> load(input) }
     }
 }
+val versionCodeOverride = providers.gradleProperty("acikNamazVersionCode").orNull?.toIntOrNull()
+val versionNameOverride = providers.gradleProperty("acikNamazVersionName").orNull
 
 android {
     namespace = "com.aciknamaz.app"
@@ -23,8 +25,8 @@ android {
         applicationId = "com.aciknamaz.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 7
-        versionName = "1.0.6"
+        versionCode = versionCodeOverride ?: 8
+        versionName = versionNameOverride ?: "1.0.7"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 

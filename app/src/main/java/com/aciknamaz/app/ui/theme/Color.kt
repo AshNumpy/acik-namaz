@@ -15,6 +15,7 @@ data class NamazColors(
     val accent: Color,
     val onAccent: Color,
     val accentContainer: Color,
+    val star: Color,
     val error: Color,
     val onError: Color,
 )
@@ -32,6 +33,7 @@ val LightNamazColors = NamazColors(
     accent = Color(0xFFEA580C),
     onAccent = Color(0xFFFFFFFF),
     accentContainer = Color(0xFFFFF1E8),
+    star = Color(0xFFF59E0B),
     error = Color(0xFFDC2626),
     onError = Color(0xFFFFFFFF),
 )
@@ -49,6 +51,7 @@ val DarkNamazColors = NamazColors(
     accent = Color(0xFFFB923C),
     onAccent = Color(0xFF18191C),
     accentContainer = Color(0xFF3A2417),
+    star = Color(0xFFFBBF24),
     error = Color(0xFFF87171),
     onError = Color(0xFF18191C),
 )
